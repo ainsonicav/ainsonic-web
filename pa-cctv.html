@@ -158,13 +158,14 @@
     font-weight: 600;
   }
 
-  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
   .nav-links a {
-    padding: 8px 13px;
+    padding: 8px 11px;
     border-radius: 9px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--ink-2);
+    white-space: nowrap;
     transition: background 0.2s, color 0.2s;
   }
   .nav-links a:hover { background: var(--accent-soft); color: var(--accent); }
@@ -522,9 +523,64 @@
   .sol-diagram-box {
     background: linear-gradient(145deg, #09182D, #102A4D);
     border-radius: 16px;
-    padding: 18px;
+    padding: 16px;
     color: #FFFFFF;
     border: 1px solid rgba(44, 212, 217, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sol-photo-frame {
+    position: relative;
+    border-radius: 11px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #061223;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 0;
+  }
+  .sol-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+  .sol-photo-frame:hover img { transform: scale(1.03); }
+  .sol-photo-cap {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(6, 16, 30, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #E2F4F8;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .bp-photo-preview {
+    position: relative;
+    border-radius: 11px;
+    overflow: hidden;
+    aspect-ratio: 16 / 7;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #06101E;
+  }
+  .bp-photo-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bp-photo-badge {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(6, 16, 30, 0.78);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    color: #FDE68A;
+    font-size: 11px;
+    font-weight: 600;
   }
 
   .sub-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
@@ -652,7 +708,40 @@
 
   /* ================= SCENARIOS & PROCESS ================= */
   .scenario-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 34px; }
-  .scenario-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow-sm); }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0B1B30;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .scenario-card:hover .card-media img { transform: scale(1.04); }
+  .scenario-card-body { padding: 18px 20px 22px; }
+  .banner-thumb {
+    width: 240px;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(44, 212, 217, 0.35);
+    flex-shrink: 0;
+  }
+  .banner-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .scenario-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
   .scenario-card h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; }
   .scenario-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.62; }
@@ -870,8 +959,8 @@
 
     <nav class="nav-links" aria-label="섹션 이동">
       <a href="index.html">← 메인 홈</a>
-      <a href="#solutions">전관방송 · CCTV 분야</a>
-      <a href="#configurator">맞춤 설계·용량 계산기</a>
+      <a href="#solutions">전관방송·CCTV</a>
+      <a href="#configurator">설계·용량 계산기</a>
       <a href="#scenarios">적용 현장·프로세스</a>
       <a href="enterprise.html">기업 AV·통합제어 ↗</a>
     </nav>
@@ -1193,6 +1282,10 @@
             <span class="bp-title">LIVE ZONE &amp; CAMERA COVERAGE BLUEPRINT</span>
             <span class="bp-dim" id="bpDimLabel">상가 · 카페 · 리테일 매장</span>
           </div>
+          <div class="bp-photo-preview">
+            <img id="bpSitePhoto" src="assets/applets/sc-retail.jpg" alt="선택한 현장 구축 예시 이미지" loading="lazy">
+            <span class="bp-photo-badge" id="bpPhotoCaption">상가 · 카페 · 리테일 매장 구축 레퍼런스</span>
+          </div>
           <svg id="blueprintSvg" viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="전관방송 존 및 CCTV 감시 배치도"></svg>
           <div class="bp-legend">
             <span class="bp-legend-item"><span class="leg-dot" style="background:#2CD4D9"></span>전관방송 스피커 존 (Audiogrid/InterM)</span>
@@ -1241,29 +1334,44 @@
 
     <div class="scenario-grid">
       <div class="scenario-card">
-        <div class="scenario-tag">RETAIL · CAFE · SHOP</div>
-        <h3>상가 · 카페 · 리테일 매장</h3>
-        <p>인테리어를 해치지 않는 매립형 BGM 스피커와 카운터·출입구·창고 사각지대 없는 ColorVu/AI CCTV 및 휴대폰 원격 모니터링을 하루 만에 완성합니다.</p>
+        <div class="card-media"><img src="assets/applets/sc-retail.jpg" alt="상가 매장 천장 BGM 스피커와 CCTV 시공" loading="lazy"></div>
+        <div class="scenario-card-body">
+          <div class="scenario-tag">RETAIL · CAFE · SHOP</div>
+          <h3>상가 · 카페 · 리테일 매장</h3>
+          <p>인테리어를 해치지 않는 매립형 BGM 스피커와 카운터·출입구·창고 사각지대 없는 ColorVu/AI CCTV 및 휴대폰 원격 모니터링을 하루 만에 완성합니다.</p>
+        </div>
       </div>
       <div class="scenario-card">
-        <div class="scenario-tag">CORPORATE OFFICE</div>
-        <h3>기업 사옥 · 오피스</h3>
-        <p>시보·안내·비상방송을 층별로 분리 제어하고, 보안 인증(TTA/NDAA)을 갖춘 한화비전 CCTV로 로비·서버실·연구동 출입 보안을 강화합니다.</p>
+        <div class="card-media"><img src="assets/applets/sc-office.jpg" alt="기업 사옥 로비 전관방송 스피커와 돔 CCTV" loading="lazy"></div>
+        <div class="scenario-card-body">
+          <div class="scenario-tag">CORPORATE OFFICE</div>
+          <h3>기업 사옥 · 오피스</h3>
+          <p>시보·안내·비상방송을 층별로 분리 제어하고, 보안 인증(TTA/NDAA)을 갖춘 한화비전 CCTV로 로비·서버실·연구동 출입 보안을 강화합니다.</p>
+        </div>
       </div>
       <div class="scenario-card">
-        <div class="scenario-tag">SMART FACTORY · LOGISTICS</div>
-        <h3>공장 · 물류창고 · 산단</h3>
-        <p>소음이 큰 작업장에도 명료하게 들리는 고출력 혼/라인어레이 전관방송과 차량 번호판(LPR)·하역장 야간 장거리 감시 CCTV를 안정적으로 구축합니다.</p>
+        <div class="card-media"><img src="assets/applets/sc-factory.jpg" alt="스마트 공장 및 물류창고 혼스피커와 불렛 CCTV" loading="lazy"></div>
+        <div class="scenario-card-body">
+          <div class="scenario-tag">SMART FACTORY · LOGISTICS</div>
+          <h3>공장 · 물류창고 · 산단</h3>
+          <p>소음이 큰 작업장에도 명료하게 들리는 고출력 혼/라인어레이 전관방송과 차량 번호판(LPR)·하역장 야간 장거리 감시 CCTV를 안정적으로 구축합니다.</p>
+        </div>
       </div>
       <div class="scenario-card">
-        <div class="scenario-tag">CLINIC · ACADEMY · BUILDING</div>
-        <h3>병원 · 학원 · 복합빌딩</h3>
-        <p>대기실·진료실·강의실 구역별 개별 볼륨/BGM 제어, 소방 비상방송 연동, 복도·주차장 30~90일 장기 녹화 저장 시스템을 한 번에 관리합니다.</p>
+        <div class="card-media"><img src="assets/applets/sc-building.jpg" alt="복합빌딩 로비 지능형 CCTV와 비상방송" loading="lazy"></div>
+        <div class="scenario-card-body">
+          <div class="scenario-tag">CLINIC · ACADEMY · BUILDING</div>
+          <h3>병원 · 학원 · 복합빌딩</h3>
+          <p>대기실·진료실·강의실 구역별 개별 볼륨/BGM 제어, 소방 비상방송 연동, 복도·주차장 30~90일 장기 녹화 저장 시스템을 한 번에 관리합니다.</p>
+        </div>
       </div>
     </div>
 
     <div class="synergy-banner">
-      <div>
+      <div class="banner-thumb">
+        <img src="assets/applets/pa-broadcast.jpg" alt="전관방송과 CCTV 통합 통신랙 시공 예시" loading="lazy">
+      </div>
+      <div style="flex:1; min-width:260px;">
         <div style="font-family:var(--font-mono); font-size:11.5px; color:#67F3F3; margin-bottom:6px; font-weight:600;">WHY ONE CONTRACTOR MATTERS</div>
         <h3>전관방송과 CCTV를 아인소닉 한 곳에 맡겨야 하는 이유</h3>
         <p>
@@ -1562,9 +1670,22 @@
   let activeSolutionKey = 'pa';
   let activeSubFilter = 'ALL';
 
+  const SOLUTION_PHOTOS = {
+    pa: { src: 'assets/applets/pa-broadcast.jpg', cap: 'Audiogrid · InterM 전관·비상방송 통합 랙 구축 예시' },
+    cctv: { src: 'assets/applets/pa-cctv.jpg', cap: '한화비전 · 하이크비전 지능형 AI CCTV 설치 예시' }
+  };
+
+  const SITE_PHOTOS = {
+    retail: { src: 'assets/applets/sc-retail.jpg', cap: '상가 · 카페 · 리테일 매장 — 매립 스피커 & 카운터 CCTV' },
+    office: { src: 'assets/applets/sc-office.jpg', cap: '기업 사옥 · 오피스 — 로비 전관방송 & 보안 인증 CCTV' },
+    factory: { src: 'assets/applets/sc-factory.jpg', cap: '공장 · 물류창고 — 고출력 혼스피커 & 야간 불렛 CCTV' },
+    building: { src: 'assets/applets/sc-building.jpg', cap: '복합상가 · 병원 · 빌딩 — 비상방송 연동 & 광역 보안' }
+  };
+
   function renderSolution(key) {
     activeSolutionKey = key;
     const data = SOLUTIONS[key];
+    const photo = SOLUTION_PHOTOS[key];
     document.querySelectorAll('.sol-tab').forEach(btn => {
       const isMatch = btn.dataset.tab === key;
       btn.classList.toggle('active', isMatch);
@@ -1598,7 +1719,13 @@
             이 분야로 현장 설계해보기 →
           </button>
         </div>
-        <div class="sol-diagram-box">${data.diagramSvg}</div>
+        <div class="sol-diagram-box">
+          <figure class="sol-photo-frame">
+            <img src="${photo.src}" alt="${photo.cap}">
+            <figcaption class="sol-photo-cap">${photo.cap}</figcaption>
+          </figure>
+          ${data.diagramSvg}
+        </div>
       </div>
       ${filterHtml}
       <div class="product-grid">
@@ -1752,6 +1879,11 @@
     const svg = document.getElementById('blueprintSvg');
     const meta = SITE_META[cfg.site];
     document.getElementById('bpDimLabel').textContent = meta.name;
+    const sp = SITE_PHOTOS[cfg.site];
+    if (sp) {
+      document.getElementById('bpSitePhoto').src = sp.src;
+      document.getElementById('bpPhotoCaption').textContent = sp.cap;
+    }
 
     const zones = [
       { x: 26, y: 26, w: 244, h: 102, name: meta.zones[0] },

@@ -706,9 +706,71 @@
   .sol-diagram-box {
     background: linear-gradient(145deg, #09182D, #102A4D);
     border-radius: 16px;
-    padding: 18px;
+    padding: 16px;
     color: #FFFFFF;
     border: 1px solid rgba(44, 212, 217, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sol-photo-frame {
+    position: relative;
+    border-radius: 11px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #061223;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 0;
+  }
+  .sol-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+  .sol-photo-frame:hover img {
+    transform: scale(1.03);
+  }
+  .sol-photo-cap {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(6, 16, 30, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #E2F4F8;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .bp-photo-preview {
+    position: relative;
+    border-radius: 11px;
+    overflow: hidden;
+    aspect-ratio: 16 / 7;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #06101E;
+  }
+  .bp-photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bp-photo-badge {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(6, 16, 30, 0.78);
+    border: 1px solid rgba(44, 212, 217, 0.38);
+    color: #96F5F5;
+    font-size: 11px;
+    font-weight: 600;
   }
 
   .sub-filter-row {
@@ -1105,8 +1167,44 @@
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 22px;
+    overflow: hidden;
     box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0B1B30;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .why-card:hover .card-media img {
+    transform: scale(1.04);
+  }
+  .why-card-body {
+    padding: 18px 20px 22px;
+  }
+  .banner-thumb {
+    width: 240px;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(44, 212, 217, 0.35);
+    flex-shrink: 0;
+  }
+  .banner-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .why-num {
     font-family: var(--font-mono);
@@ -1946,6 +2044,10 @@
             <span class="bp-title">LIVE AV ROOM BLUEPRINT (TOP-DOWN)</span>
             <span class="bp-dim" id="bpDimLabel">8~12인 · 표준 중회의실</span>
           </div>
+          <div class="bp-photo-preview">
+            <img id="bpRoomPhoto" src="assets/applets/ent-turnkey.jpg" alt="선택한 회의실 구축 예시 이미지" loading="lazy">
+            <span class="bp-photo-badge" id="bpPhotoCaption">표준 중회의실 구축 레퍼런스</span>
+          </div>
           <svg id="blueprintSvg" viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="실시간 회의실 AV 배치 도면"></svg>
           <div class="bp-legend">
             <span class="bp-legend-item"><span class="leg-dot" style="background:#38BDF8"></span>Poly 카메라 화각(FOV)</span>
@@ -2016,24 +2118,36 @@
     <!-- 4 Enterprise Differentiators -->
     <div class="why-grid">
       <div class="why-card">
-        <div class="why-num">ADVANTAGE 01</div>
-        <h3>멀티 브랜드 단일 통합 창구</h3>
-        <p>화상회의(Poly)·음향(Shure)·영상(삼성전자)·프로젝터(Epson/NEC/Sony)·통합제어(Q-SYS/ATEN)를 한 업체에서 설계하므로 배선 중복과 호환성 충돌이 없습니다.</p>
+        <div class="card-media"><img src="assets/applets/ent-control.jpg" alt="멀티 브랜드 통합제어 패널" loading="lazy"></div>
+        <div class="why-card-body">
+          <div class="why-num">ADVANTAGE 01</div>
+          <h3>멀티 브랜드 단일 통합 창구</h3>
+          <p>화상회의(Poly)·음향(Shure)·영상(삼성전자)·프로젝터(Epson/NEC/Sony)·통합제어(Q-SYS/ATEN)를 한 업체에서 설계하므로 배선 중복과 호환성 충돌이 없습니다.</p>
+        </div>
       </div>
       <div class="why-card">
-        <div class="why-num">ADVANTAGE 02</div>
-        <h3>노출 배선 ZERO · 정밀 마감</h3>
-        <p>천장·벽체 매립 포설과 테이블 원터치 Type-C/HDMI 패널 마감으로 임원실과 회의실의 품격 있는 인테리어를 그대로 유지합니다.</p>
+        <div class="card-media"><img src="assets/applets/ent-turnkey.jpg" alt="노출 배선 없는 매립형 회의실 시공" loading="lazy"></div>
+        <div class="why-card-body">
+          <div class="why-num">ADVANTAGE 02</div>
+          <h3>노출 배선 ZERO · 정밀 마감</h3>
+          <p>천장·벽체 매립 포설과 테이블 원터치 Type-C/HDMI 패널 마감으로 임원실과 회의실의 품격 있는 인테리어를 그대로 유지합니다.</p>
+        </div>
       </div>
       <div class="why-card">
-        <div class="why-num">ADVANTAGE 03</div>
-        <h3>현장 맞춤 DSP 음향 캘리브레이션</h3>
-        <p>회의실 특유의 유리벽 잔향·하울링·에코를 측정 장비와 DSP 튜닝으로 제거하여 원격지 상대방에게도 스튜디오급 음성 명료도를 제공합니다.</p>
+        <div class="card-media"><img src="assets/applets/ent-shure.jpg" alt="천장 어레이 마이크와 DSP 음향 튜닝 공간" loading="lazy"></div>
+        <div class="why-card-body">
+          <div class="why-num">ADVANTAGE 03</div>
+          <h3>현장 맞춤 DSP 음향 캘리브레이션</h3>
+          <p>회의실 특유의 유리벽 잔향·하울링·에코를 측정 장비와 DSP 튜닝으로 제거하여 원격지 상대방에게도 스튜디오급 음성 명료도를 제공합니다.</p>
+        </div>
       </div>
       <div class="why-card">
-        <div class="why-num">ADVANTAGE 04</div>
-        <h3>투명 정가 견적 &amp; 책임 사후관리</h3>
-        <p>품목별 단가가 명확한 견적서를 제공하며, 시공 완료 후 1년 무상 A/S와 6개월·1년·2년 정기 점검 안내로 안정적 운영을 지원합니다.</p>
+        <div class="card-media"><img src="assets/applets/pa-broadcast.jpg" alt="정밀 시공된 기업용 AV 통신 랙" loading="lazy"></div>
+        <div class="why-card-body">
+          <div class="why-num">ADVANTAGE 04</div>
+          <h3>투명 정가 견적 &amp; 책임 사후관리</h3>
+          <p>품목별 단가가 명확한 견적서를 제공하며, 시공 완료 후 1년 무상 A/S와 6개월·1년·2년 정기 점검 안내로 안정적 운영을 지원합니다.</p>
+        </div>
       </div>
     </div>
 
@@ -2074,7 +2188,10 @@
 
     <!-- Smart Meeting 590 Turnkey Banner -->
     <div class="turnkey-banner">
-      <div>
+      <div class="banner-thumb">
+        <img src="assets/applets/ent-turnkey.jpg" alt="스마트 화상회의실 590 1일 턴키 시공 예시" loading="lazy">
+      </div>
+      <div style="flex:1; min-width:260px;">
         <div style="font-family:var(--font-mono); font-size:11.5px; color:#67F3F3; margin-bottom:6px; font-weight:600;">B2B FAST-TRACK TURNKEY PACKAGE</div>
         <h3>표준 8~12인 회의실을 단 하루 만에 — 스마트 화상회의실 590 패키지</h3>
         <p>
@@ -2513,9 +2630,25 @@
   let activeSolutionKey = 'poly';
   let activeSubFilter = 'ALL';
 
+  const SOLUTION_PHOTOS = {
+    poly: { src: 'assets/applets/ent-poly.jpg', cap: 'Poly 4K AI 화상회의실 구축 예시' },
+    shure: { src: 'assets/applets/ent-shure.jpg', cap: 'Shure MXA920 천장 어레이 · 노출 배선 ZERO' },
+    samsung: { src: 'assets/applets/ent-samsung.jpg', cap: '삼성전자 초대형 4K · LED 보드룸 구축 예시' },
+    projector: { src: 'assets/applets/ent-projector.jpg', cap: 'Epson·NEC·Sony 대강당 고광량 레이저 투사' },
+    control: { src: 'assets/applets/ent-control.jpg', cap: 'Q-SYS · ATEN 원터치 테이블 통합제어 패널' }
+  };
+
+  const ROOM_PHOTOS = {
+    huddle: { src: 'assets/applets/ent-poly.jpg', cap: '소형 허들룸 (4~6인) · 올인원 화상회의 구축 예시' },
+    medium: { src: 'assets/applets/ent-turnkey.jpg', cap: '표준 중회의실 (8~12인) · 매립형 1일 턴키 시공 예시' },
+    boardroom: { src: 'assets/applets/ent-samsung.jpg', cap: '대형 임원실 · 보드룸 (15~30인) · 대형 디스플레이 구축 예시' },
+    auditorium: { src: 'assets/applets/ent-projector.jpg', cap: '대강당 · 타운홀 (50~200인+) · 고광량 프로젝터 구축 예시' }
+  };
+
   function renderSolution(key) {
     activeSolutionKey = key;
     const data = SOLUTIONS[key];
+    const photo = SOLUTION_PHOTOS[key];
     document.querySelectorAll('.sol-tab').forEach(btn => {
       const isMatch = btn.dataset.tab === key;
       btn.classList.toggle('active', isMatch);
@@ -2551,7 +2684,13 @@
             이 분야로 회의실 구성해보기 →
           </button>
         </div>
-        <div class="sol-diagram-box">${data.diagramSvg}</div>
+        <div class="sol-diagram-box">
+          <figure class="sol-photo-frame">
+            <img src="${photo.src}" alt="${photo.cap}">
+            <figcaption class="sol-photo-cap">${photo.cap}</figcaption>
+          </figure>
+          ${data.diagramSvg}
+        </div>
       </div>
       ${filterHtml}
       <div class="product-grid" style="${filteredProducts.length === 1 ? 'grid-template-columns:1fr; max-width:560px;' : (filteredProducts.length === 2 ? 'grid-template-columns:repeat(2,1fr);' : '')}">
@@ -2748,6 +2887,11 @@
     const svg = document.getElementById('blueprintSvg');
     const meta = ROOM_META[cfg.room];
     document.getElementById('bpDimLabel').textContent = meta.dim;
+    const rp = ROOM_PHOTOS[cfg.room];
+    if (rp) {
+      document.getElementById('bpRoomPhoto').src = rp.src;
+      document.getElementById('bpPhotoCaption').textContent = rp.cap;
+    }
 
     // Room visual box geometry
     const isAud = cfg.room === 'auditorium';
