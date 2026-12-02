@@ -485,7 +485,8 @@
       msg.appendChild(el('a', { href: mail, text: 'ainsonicav@gmail.com' }));
       msg.appendChild(document.createTextNode('으로 메일 주세요.'));
     }
-    function done(phone) {
+    function done(phone, silent) {
+      if (!silent && window.ainTrack) window.ainTrack('generate_lead', { method: 'form' });
       clear(form);
       form.appendChild(el('div', { class: 'done', role: 'status' }, el('b', { text: '문의가 접수되었습니다.' }), '확인 후 ' + phone + '로 직접 연락드리겠습니다. 급한 일은 010-3599-6733으로 전화 주세요.'));
     }
@@ -501,7 +502,7 @@
       };
       var firstBad = validate({ org: data.org, phone: data.phone, space: data.space, types: types });
       if (firstBad) { firstBad.focus(); return; }
-      if (data.website) { done(data.phone); return; } // 스팸 봇: 보낸 척만 한다
+      if (data.website) { done(data.phone, 1); return; } // 스팸 봇: 보낸 척만 한다
       if (!endpoint) { msg.textContent = '지금은 온라인 접수를 준비 중입니다. 010-3599-6733으로 전화 주시거나 ainsonicav@gmail.com으로 메일 주세요.'; return; }
       sending = true; btn.disabled = true; btn.textContent = '보내는 중…';
       var ctl = ('AbortController' in window) ? new AbortController() : null;
