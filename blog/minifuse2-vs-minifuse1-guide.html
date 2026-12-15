@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!--
+  참고: 로컬 저장소(C:\Users\hkaud\Documents\ainsonic-web, origin/main @ 94827e6)에
+  css/blog.css 및 blog/audiobox-usb-96-guide.html 파일이 존재하지 않아
+  기존 블로그 전용 양식/클래스를 추정하지 않고 표준 시맨틱 HTML5 + 임시 기본 스타일로 작성했습니다.
+  Muse 검수 및 푸시 시 실제 저장소의 blog.css 및 공통 헤더/푸터 양식에 맞춰 반영해 주세요.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arturia MiniFuse 2 vs MiniFuse 1 차이 완벽 비교: 루프백·5핀 MIDI 선택 가이드 및 FAQ | 아인소닉</title>
+<meta name="description" content="Arturia MiniFuse 2와 MiniFuse 1의 동시 입력 채널, 루프백, 5핀 MIDI 입출력 차이를 한눈에 비교합니다. 교회 방송·강의·홈레코딩 설치 사례와 가격·구매 체크포인트, FAQ까지 정리했습니다.">
+<link rel="canonical" href="https://www.ainsonic.com/blog/minifuse2-vs-minifuse1-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="아인소닉 (AINSONIC)">
+<meta property="og:title" content="Arturia MiniFuse 2 vs MiniFuse 1 차이 완벽 비교: 루프백·5핀 MIDI 선택 가이드 및 FAQ">
+<meta property="og:description" content="1채널 vs 2채널만 보면 놓치는 5핀 MIDI 유무와 루프백 공통 지원까지. 용도별 설치·사용 사례와 FAQ로 MiniFuse 1·2 선택 기준을 정리했습니다.">
+<meta property="og:url" content="https://www.ainsonic.com/blog/minifuse2-vs-minifuse1-guide.html">
+<meta property="og:image" content="https://www.ainsonic.com/blog/assets/minifuse2-vs-minifuse1-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Arturia MiniFuse 2 vs MiniFuse 1 차이 완벽 비교: 루프백·5핀 MIDI 선택 가이드 및 FAQ",
+  "description": "Arturia MiniFuse 2와 MiniFuse 1의 입력 채널, 루프백, 5핀 MIDI 입출력 차이 및 설치·사용 사례, FAQ 가이드",
+  "image": "https://www.ainsonic.com/blog/assets/minifuse2-vs-minifuse1-guide.png",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "아인소닉 (AINSONIC)",
+    "url": "https://www.ainsonic.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "아인소닉 (AINSONIC)",
+    "url": "https://www.ainsonic.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.ainsonic.com/blog/minifuse2-vs-minifuse1-guide.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "반주 MR이나 PC 소리를 방송에 함께 내보내려면 MiniFuse 2가 꼭 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 컴퓨터 내부 오디오(반주 MR, 영상 소리, 화상 통화 음성 등)를 방송·녹음 신호에 합치는 루프백 기능은 MiniFuse 1과 MiniFuse 2 모두 지원합니다. 혼자 마이크 1개에 PC 반주를 더해 송출하는 구성이라면 MiniFuse 1로도 충분합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "USB 방식 MIDI 건반만 쓸 예정인데 5핀 MIDI 단자가 없어도 괜찮나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. USB로 컴퓨터에 직접 연결하는 마스터 건반이나 컨트롤러만 사용한다면 오디오 인터페이스에 5핀 MIDI 단자가 없어도 작업이 가능하므로 MiniFuse 1로 입문할 수 있습니다. 반대로 5핀 MIDI 단자를 쓰는 신디사이저·드럼머신·구형 건반을 연결하려면 MiniFuse 2가 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "마이크 1개만 쓰다가 나중에 악기나 게스트 마이크를 추가할 가능성이 있다면 어떻게 고르나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현재 시점이 아니라 향후 1년 안에 사용할 구성 기준으로 고르는 것이 안전합니다. 보컬과 기타를 동시에 수음하거나 2인 대담·팟캐스트를 진행할 계획이 있다면 처음부터 2채널 콤보 입력을 갖춘 MiniFuse 2를 선택하는 편이 중복 투자를 줄여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MiniFuse를 바로 쓰려면 인터페이스 외에 무엇을 같이 준비해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "마이크를 연결할 XLR 케이블, 녹음과 모니터링을 위한 헤드폰, 마이크 위치를 고정할 마이크 스탠드를 함께 확인해야 설치 첫날부터 바로 사용할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "교회·강의실·스튜디오 전체 음향과 송출 장비를 함께 상담받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가능합니다. 아인소닉 홈페이지 문의(#contact)나 전화(010-3599-6733)로 공간 사진과 목적을 알려주시면 기존 장비 활용 여부부터 신규 설계·시공까지 함께 안내해 드립니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-sub: #eef3f8;
+    --ink: #0f2138;
+    --ink-muted: #4b607a;
+    --line: #d6e0ec;
+    --accent: #0b8283;
+    --accent-dark: #086566;
+    --warn-bg: #fff8eb;
+    --warn-line: #f0c975;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.72;
+  }
+  a { color: var(--accent-dark); }
+  .site-header {
+    background: #0a192f;
+    color: #fff;
+    padding: 14px 20px;
+  }
+  .site-header__inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .site-header__brand {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .site-header__nav {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+  }
+  .site-header__nav a {
+    color: #dbe7f5;
+    text-decoration: none;
+  }
+  main {
+    max-width: 880px;
+    margin: 28px auto;
+    padding: 0 16px;
+  }
+  article {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-size: clamp(1.55rem, 3vw, 2.05rem);
+    line-height: 1.32;
+    margin: 0 0 12px;
+  }
+  .meta {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin: 0 0 18px;
+  }
+  .disclosure {
+    background: var(--surface-sub);
+    border-left: 4px solid var(--accent);
+    padding: 12px 14px;
+    font-size: 14px;
+    margin: 0 0 22px;
+    border-radius: 6px;
+  }
+  .hero-figure {
+    margin: 0 0 26px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .hero-figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .hero-figure figcaption {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
+  h2 {
+    font-size: 1.32rem;
+    margin: 34px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--surface-sub);
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 22px 0 8px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0 22px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 11px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-sub);
+    font-weight: 700;
+  }
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .case-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .case-card h3 {
+    margin-top: 0;
+    font-size: 1.02rem;
+  }
+  .notice-box {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 16px 0;
+  }
+  details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+  details p {
+    margin: 10px 0 0;
+    color: var(--ink-muted);
+  }
+  .cta-box {
+    margin-top: 34px;
+    background: #0a192f;
+    color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .cta-box h2 {
+    color: #fff;
+    border-bottom: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .cta-box p {
+    color: #dbe7f5;
+    margin: 0 0 16px;
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: #11adac;
+    color: #062127;
+  }
+  .btn-secondary {
+    border: 1px solid #86a3c7;
+    color: #fff;
+  }
+  .company-footer {
+    max-width: 880px;
+    margin: 0 auto 36px;
+    padding: 18px 20px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  @media (max-width: 640px) {
+    article { padding: 22px 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="https://www.ainsonic.com/">AINSONIC 아인소닉</a>
+    <nav class="site-header__nav" aria-label="주 메뉴">
+      <a href="https://www.ainsonic.com/">홈</a>
+      <a href="https://www.ainsonic.com/#services">사업영역</a>
+      <a href="https://www.ainsonic.com/library.html">자료실</a>
+      <a href="https://www.ainsonic.com/#contact">견적·문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article>
+    <p class="eyebrow">AUDIO INTERFACE GUIDE · 2026-12-16</p>
+    <h1>Arturia MiniFuse 2 vs MiniFuse 1 차이 완벽 비교: 루프백·5핀 MIDI 선택 가이드 및 FAQ</h1>
+    <p class="meta">작성: 아인소닉(AINSONIC) 음향·영상 엔지니어링 팀 · 기준일: 2026-12-16</p>
+
+    <p class="disclosure">
+      이 글에는 Plugin Boutique 제휴 링크가 포함되어 있으며, 해당 링크를 통해 구매하시면 수수료를 제공받습니다.
+    </p>
+
+    <figure class="hero-figure">
+      <img src="images/minifuse2-vs-minifuse1-guide.jpg" alt="Arturia MiniFuse 2 오디오 인터페이스 전면 및 후면 단자 구성 제품 이미지" width="1200" height="800">
+      <figcaption>Arturia MiniFuse 2 제품 이미지 — 전면 콤보 입력 2채널과 후면 5핀 MIDI 입출력·USB 연결 단자 구성을 확인할 수 있습니다.</figcaption>
+    </figure>
+
+    <section aria-labelledby="sec-intro">
+      <h2 id="sec-intro">왜 MiniFuse 1과 MiniFuse 2 사이에서 고민하게 될까?</h2>
+      <p>
+        홈레코딩 스튜디오, 소규모 교회 송출 데스크, 강의 녹화 부스를 처음 꾸릴 때 가장 흔히 부딪히는 질문은 "1채널 모델로도 충분한가, 아니면 2채널로 가야 하는가"입니다.
+        겉보기에는 모델명 숫자처럼 입력 단자 개수만 다를 것 같지만, Arturia MiniFuse 1과 MiniFuse 2를 실제로 비교해 보면 <strong>동시 입력 수</strong>뿐만 아니라 <strong>5핀 MIDI 입출력 유무</strong>에서 활용 범위가 갈립니다.
+      </p>
+      <p>
+        반대로 온라인 방송이나 강의에서 많이 찾는 <strong>루프백(Loopback) 기능은 두 모델 모두 기본 탑재</strong>돼 있습니다. 즉, 컴퓨터 반주(MR)나 영상 오디오를 내 목소리와 합쳐 송출하는 목적만으로는 굳이 상위 모델인 MiniFuse 2를 선택할 필요가 없습니다. 이 글에서는 실제 운용 기준과 설치 사례, 구매 시 확인해야 할 유통 조건까지 한 번에 정리합니다.
+      </p>
+    </section>
+
+    <section aria-labelledby="sec-compare-table">
+      <h2 id="sec-compare-table">Arturia MiniFuse 2 vs MiniFuse 1 핵심 사양 비교표</h2>
+      <p>두 모델의 물리 입출력, 컴퓨터 연결 방식, 루프백·MIDI 지원 여부를 나란히 비교하면 다음과 같습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">Arturia MiniFuse 2</th>
+              <th scope="col">Arturia MiniFuse 1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">동시 입력</th>
+              <td>2개 (콤보 XLR/TRS)</td>
+              <td>1개 (콤보 XLR/TRS)</td>
+            </tr>
+            <tr>
+              <th scope="row">연결</th>
+              <td>USB-C, USB-A 허브</td>
+              <td>USB-C, USB-A 허브</td>
+            </tr>
+            <tr>
+              <th scope="row">루프백</th>
+              <td>있음</td>
+              <td>있음</td>
+            </tr>
+            <tr>
+              <th scope="row">5핀 MIDI 입출력</th>
+              <td>있음</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <th scope="row">어울리는 용도</th>
+              <td>2인 녹음, 방송+반주, 5핀 장비 연결</td>
+              <td>혼자 방송·녹음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-criteria">
+      <h2 id="sec-criteria">구매 전 반드시 따져볼 3가지 선택 기준</h2>
+
+      <h3>1. 동시에 연결해야 하는 입력 소스 개수</h3>
+      <p>
+        MiniFuse 2는 XLR과 TRS를 모두 받는 콤보 입력이 2개, MiniFuse 1은 1개입니다.
+        진행자 1명이 콘덴서 마이크나 다이내믹 마이크 하나만 연결해 내레이션·유튜브·강의 녹음을 진행한다면 1채널인 MiniFuse 1으로 충분합니다.
+        반면 마이크와 기타를 동시에 받거나 두 사람이 각자 마이크를 쥐고 대담·팟캐스트를 녹음해야 한다면 2채널 입력을 갖춘 MiniFuse 2가 필요합니다.
+      </p>
+
+      <h3>2. 루프백이 필요한 온라인 방송·예배·강의 구성</h3>
+      <p>
+        컴퓨터에서 재생되는 반주 MR, 동영상 사운드, 원격 통화 상대방 음성을 녹음 트랙이나 실시간 송출 화면에 함께 태우는 기능이 루프백입니다.
+        MiniFuse 1과 MiniFuse 2 모두 루프백을 지원하므로, "반주 음악을 깔면서 말해야 해서 2채널이 필요하다"고 오해할 필요는 없습니다.
+        단독 진행자가 마이크 1개와 PC 사운드만 합쳐 송출한다면 MiniFuse 1만으로도 구성이 깔끔하게 마무리됩니다.
+      </p>
+
+      <h3>3. 5핀 MIDI 하드웨어 장비 연동 계획</h3>
+      <p>
+        두 모델의 결정적인 갈림길은 후면 5핀 MIDI 입출력 단자입니다.
+        MiniFuse 2에는 5핀 MIDI IN/OUT이 있어 외장 신디사이저, 드럼머신, 구형 디지털 피아노 및 MIDI 건반을 직접 연결할 수 있습니다.
+        MiniFuse 1에는 해당 단자가 빠져 있습니다. 다만 최근 출시되는 대부분의 마스터 건반은 USB 케이블로 PC에 바로 연결해 사용하므로, USB 건반 중심의 작곡 입문자라면 MiniFuse 1로도 무리가 없습니다. 5핀 규격 하드웨어를 보유했거나 도입할 계획이 있을 때만 MiniFuse 2의 가치가 살아납니다.
+      </p>
+
+      <h3>포함 소프트웨어 및 추가 플러그인 확인</h3>
+      <p>
+        번들 소프트웨어는 <strong>Ableton Live Lite, Analog Lab Intro, Arturia FX, Native Instruments Guitar Rig LE</strong> 등으로 알려져 있으나, 세부 구성은 유통 시기와 판매처 정책에 따라 달라질 수 있으므로 결제 전 포함 내역을 반드시 확인하는 편이 안전합니다.
+        녹음과 믹싱에 쓸 추가 가상악기나 이펙터 소프트웨어를 미리 둘러보고 싶다면 <a href="https://www.pluginboutique.com/?a_aid=2ls66tptj37qe" target="_blank" rel="sponsored noopener noreferrer">Plugin Boutique</a>에서 호환 플러그인 구성을 비교해 보실 수 있습니다.
+      </p>
+    </section>
+
+    <section aria-labelledby="sec-cases">
+      <h2 id="sec-cases">현장 설치·사용 사례별 추천 구성</h2>
+      <p>실제 상담에서 자주 접하는 세 가지 운용 환경에 맞춰 MiniFuse 1과 MiniFuse 2의 배치 기준을 정리했습니다.</p>
+      <div class="case-grid">
+        <div class="case-card">
+          <h3>사례 1. 소규모 교회 온라인 예배·찬양 송출</h3>
+          <p>
+            사회자 마이크 1대와 반주 MR만 PC에서 재생해 송출하는 1인 부스라면 MiniFuse 1의 루프백 기능으로 간단히 해결됩니다.
+            반대로 인도자 마이크와 건반·기타 라인을 동시에 인터페이스로 받거나 2인 진행을 병행한다면 입력 여유가 있는 MiniFuse 2가 안정적입니다.
+          </p>
+        </div>
+        <div class="case-card">
+          <h3>사례 2. 학원·기업 강의실 및 1인 크리에이터 데스크</h3>
+          <p>
+            강사 1명이 핀마이크 또는 스탠드 마이크 1대만 연결하고, 수업 영상이나 프레젠테이션 오디오를 루프백으로 합쳐 녹화하는 환경에는 MiniFuse 1이 적합합니다.
+            USB-A 허브 단자를 활용하면 책상 위 주변기기 배선도 한층 단정하게 정리할 수 있습니다.
+          </p>
+        </div>
+        <div class="case-card">
+          <h3>사례 3. 홈 스튜디오·외장 신스 작곡 작업실</h3>
+          <p>
+            보컬 녹음과 악기 녹음을 한 번에 받거나, 5핀 MIDI 단자를 사용하는 신디사이저·드럼머신·구형 건반을 DAW와 동기화해 운용하려면 MiniFuse 2가 필요합니다.
+            지금은 마이크만 쓰더라도 1년 내 듀오 방송이나 외장 악기 연결 계획이 있다면 처음부터 MiniFuse 2를 선택하는 편이 좋습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-buying">
+      <h2 id="sec-buying">가격 정보 및 구매 전 필수 체크리스트</h2>
+      <div class="notice-box">
+        <p style="margin-top:0;">
+          <strong>확인된 가격 기준 (2026-12-16):</strong><br>
+          Arturia MiniFuse 2 판매가 <strong>299,600원</strong> (판매자 리멤버셀 3 기준, 정가 428,000원에서 할인)
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>유통·보증 주의사항:</strong> 위 판매처 상품은 <strong>구매대행</strong>을 통해 유통되는 상품으로 표시돼 있으며 <strong>아직 구매 리뷰가 없습니다</strong>.
+          결제 전에 예상 배송 기간과 반품·교환 조건을 반드시 확인하시고, 국내 정식 A/S와 정품 보증이 중요하다면 국내 정식 유통처 조건과 비교한 뒤 결정하시기 바랍니다.
+        </p>
+      </div>
+      <ul>
+        <li><strong>첫날 바로 연결하기 위한 필수 부자재:</strong> 오디오 인터페이스 본체 외에 <strong>XLR 마이크 케이블, 모니터링 헤드폰, 마이크 스탠드</strong>가 함께 준비돼야 개봉 당일 바로 녹음·방송 테스트를 시작할 수 있습니다.</li>
+        <li><strong>선택 기준 요약:</strong> 현재 장비 수가 아니라 <strong>향후 1년 이내에 동시에 꽂을 장비 수와 5핀 MIDI 필요 여부</strong>로 MiniFuse 1과 MiniFuse 2를 구분하세요.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sec-faq">
+      <h2 id="sec-faq">자주 묻는 질문 (FAQ)</h2>
+      <details>
+        <summary>Q1. 반주 MR이나 PC 소리를 방송에 함께 내보내려면 MiniFuse 2가 꼭 필요한가요?</summary>
+        <p>아닙니다. 컴퓨터 내부 오디오(반주 MR, 영상 소리, 화상 통화 음성 등)를 방송·녹음 신호에 합치는 루프백 기능은 MiniFuse 1과 MiniFuse 2 모두 지원합니다. 혼자 마이크 1개에 PC 반주를 더해 송출하는 구성이라면 MiniFuse 1로도 충분합니다.</p>
+      </details>
+      <details>
+        <summary>Q2. USB 방식 MIDI 건반만 쓸 예정인데 5핀 MIDI 단자가 없어도 괜찮나요?</summary>
+        <p>네. USB로 컴퓨터에 직접 연결하는 마스터 건반이나 컨트롤러만 사용한다면 오디오 인터페이스에 5핀 MIDI 단자가 없어도 작업이 가능하므로 MiniFuse 1로 입문할 수 있습니다. 반대로 5핀 MIDI 단자를 쓰는 신디사이저·드럼머신·구형 건반을 연결하려면 MiniFuse 2가 필요합니다.</p>
+      </details>
+      <details>
+        <summary>Q3. 마이크 1개만 쓰다가 나중에 악기나 게스트 마이크를 추가할 가능성이 있다면 어떻게 고르나요?</summary>
+        <p>현재 시점이 아니라 향후 1년 안에 사용할 구성 기준으로 고르는 것이 안전합니다. 보컬과 기타를 동시에 수음하거나 2인 대담·팟캐스트를 진행할 계획이 있다면 처음부터 2채널 콤보 입력을 갖춘 MiniFuse 2를 선택하는 편이 중복 투자를 줄여 줍니다.</p>
+      </details>
+      <details>
+        <summary>Q4. MiniFuse를 바로 쓰려면 인터페이스 외에 무엇을 같이 준비해야 하나요?</summary>
+        <p>마이크를 연결할 XLR 케이블, 녹음과 모니터링을 위한 헤드폰, 마이크 위치를 고정할 마이크 스탠드를 함께 확인해야 설치 첫날부터 바로 사용할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>Q5. 교회·강의실·스튜디오 전체 음향과 송출 장비를 함께 상담받을 수 있나요?</summary>
+        <p>가능합니다. 아인소닉 홈페이지 견적 문의(#contact)나 전화(010-3599-6733)로 공간 사진과 목적을 알려주시면 기존 장비 활용 여부부터 신규 설계·시공까지 함께 안내해 드립니다.</p>
+      </details>
+    </section>
+
+    <aside class="cta-box" aria-label="아인소닉 견적 및 시스템 상담 안내">
+      <h2>공간에 맞는 음향·송출·레코딩 시스템이 필요하신가요?</h2>
+      <p>
+        단품 인터페이스 연결부터 교회 본당·회의실·학원·스튜디오의 음향·영상·네트워크 통합 설계 및 시공까지, 아인소닉이 현장 여건에 맞춰 직접 진단하고 견적을 제안해 드립니다.
+      </p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://www.ainsonic.com/#contact">홈페이지 견적·현장실사 문의</a>
+        <a class="btn btn-secondary" href="tel:01035996733">전화 상담 010-3599-6733</a>
+      </div>
+    </aside>
+  </article>
+</main>
+
+<footer class="company-footer">
+  <strong>아인소닉 (AINSONIC)</strong> — 음향·영상 시스템 설치 전문, 삼아사운드 공식 대리점<br>
+  대표: 박인호 · 사업자등록번호: 750-11-00912 · 주소: 경기도 안산시 상록구 예술광장1로 115, 상가동 106호<br>
+  전화: <a href="tel:01035996733">010-3599-6733</a> · 이메일: <a href="mailto:ainsonicav@gmail.com">ainsonicav@gmail.com</a> · 홈페이지: <a href="https://www.ainsonic.com/">www.ainsonic.com</a><br>
+  취급 브랜드: Shure, Genelec, Allen &amp; Heath 등
+</footer>
+</body>
+</html>

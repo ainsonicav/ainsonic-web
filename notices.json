@@ -18,15 +18,15 @@
     "pinned": false
   },
   {
-    "date": "2026-12-03",
-    "title": "[블로그] 건반 못 쳐도 작곡된다, 펜더 스튜디오 프로 목소리→MIDI 5단계",
-    "content": "Fender Studio 공식 영상으로 펜더 스튜디오 프로의 Audio-to-MIDI 작업 순서를 정리했습니다. 목소리나 휘파람을 악기 트랙으로 끌어다 놓으면 노트가 채워지고, Score View에서 Bb 클라리넷·F 호른 이조와 인쇄까지 이어집니다. 키 스위치 구간과 벨로시티 정리 요령도 담았습니다. 블로그에서 보기: https://blog.naver.com/einsaircon/224503178052",
+    "date": "2026-12-16",
+    "title": "[블로그] Arturia MiniFuse 2 vs MiniFuse 1, 1채널로 충분할까? 루프백·MIDI 기준 고르는 법",
+    "content": "입문 오디오 인터페이스 MiniFuse 1과 2의 차이를 정리했습니다. 루프백은 둘 다 지원하고, 차이는 동시 입력 수와 5핀 MIDI 단자 유무입니다. 혼자 방송할 때와 2인 녹음·5핀 장비 연결이 필요할 때의 선택 기준을 담았습니다. 블로그에서 보기: https://blog.naver.com/einsaircon/224518369611",
     "pinned": false
   },
   {
     "date": "2026-12-03",
-    "title": "[블로그] 앨런앤히스 스테이지박스, 이젠 랙에 넣으세요",
-    "content": "앨런앤히스가 96kHz 랙 확장기 3종(GX2412·DX168-R·DX84)을 공개했습니다. 3U 24입력 12출력, 2U 16입력 8출력, 1U 8입력 4출력 구성과 GX·DX 링크 구조, 리던던트·캐스케이드 주의점을 정리했습니다. 블로그에서 보기: https://blog.naver.com/einsaircon/224503167584",
+    "title": "[블로그] 건반 못 쳐도 작곡된다, 펜더 스튜디오 프로 목소리→MIDI 5단계",
+    "content": "Fender Studio 공식 영상으로 펜더 스튜디오 프로의 Audio-to-MIDI 작업 순서를 정리했습니다. 목소리나 휘파람을 악기 트랙으로 끌어다 놓으면 노트가 채워지고, Score View에서 Bb 클라리넷·F 호른 이조와 인쇄까지 이어집니다. 키 스위치 구간과 벨로시티 정리 요령도 담았습니다. 블로그에서 보기: https://blog.naver.com/einsaircon/224503178052",
     "pinned": false
   },
   {

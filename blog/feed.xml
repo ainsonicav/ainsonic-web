@@ -7,6 +7,14 @@
     <language>ko</language>
     <atom:link href="https://www.ainsonic.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Arturia MiniFuse 2 vs MiniFuse 1 차이: 루프백·5핀 MIDI 선택 가이드</title>
+      <link>https://www.ainsonic.com/blog/minifuse2-vs-minifuse1-guide.html</link>
+      <guid isPermaLink="true">https://www.ainsonic.com/blog/minifuse2-vs-minifuse1-guide.html</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0900</pubDate>
+      <category>제품 가이드</category>
+      <description>루프백은 둘 다 지원하고 차이는 동시 입력 수와 5핀 MIDI 단자. 용도별 선택 기준과 FAQ 정리.</description>
+    </item>
+    <item>
       <title>교회 온라인 예배 송출 패키지, 담당자 수와 자막 여부에 따라 고르는 4가지 구성</title>
       <link>https://www.ainsonic.com/blog/church-streaming-package.html</link>
       <guid isPermaLink="true">https://www.ainsonic.com/blog/church-streaming-package.html</guid>
