@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>아인소닉 블로그</title>
+    <link>https://www.ainsonic.com/blog/</link>
+    <description>교회·학교·회의실 음향 현장에서 실제로 쓰는 장비 고르는 기준을 정리합니다. 아인소닉 현장노트.</description>
+    <language>ko</language>
+    <atom:link href="https://www.ainsonic.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>오디오 인터페이스 입문 가이드: PreSonus AudioBox USB 96, 2채널이 필요한 경우와 아닌 경우</title>
+      <link>https://www.ainsonic.com/blog/audiobox-usb-96-guide.html</link>
+      <guid isPermaLink="true">https://www.ainsonic.com/blog/audiobox-usb-96-guide.html</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0900</pubDate>
+      <category>제품 가이드</category>
+      <description>마이크 동시 입력 개수로 나누는 채널 선택 기준과 AudioBox USB 96이 맞는 환경, 맞지 않는 환경 정리.</description>
+    </item>
+  </channel>
+</rss>
