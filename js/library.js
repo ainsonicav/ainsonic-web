@@ -8,6 +8,7 @@
 
   /* ===== 설정 ===== */
   var API_URL = 'https://script.google.com/macros/s/AKfycbyuWVcR4abJa4RQWtGJhZdwsNTXhmeiIMhJJvpmu5eJrnRvIbaOawD0b0cwYV0YSgHf/exec';
+  var MANUALS_JSON = 'data/manuals.json';   /* 공식 공개 한글 매뉴얼 링크 (저장소 데이터) */
   /* ================= */
 
   var CATEGORY_ORDER = ['카탈로그', '제안서', '브로슈어', '사양서', '매뉴얼', '가격표', '기타'];
@@ -121,7 +122,8 @@
         productLine: str(it.productLine), tags: tags.map(str), description: str(it.description),
         date: str(it.date), fileType: str(it.fileType), fileSize: str(it.fileSize),
         thumbnail: safeUrl(it.thumbnail, HTTPS), previewUrl: safeUrl(it.previewUrl, DRIVE),
-        downloadUrl: safeUrl(it.downloadUrl, DRIVE), downloads: Number(it.downloads) || 0, _i: i
+        downloadUrl: it.external ? safeUrl(it.downloadUrl, HTTPS) : safeUrl(it.downloadUrl, DRIVE),
+        downloads: Number(it.downloads) || 0, external: !!it.external, _i: i
       };
       o._h = norm([o.title, o.category, o.brand, o.productLine, o.tags.join(' '), o.description, o.fileType].join(' '));
       return o;
@@ -272,10 +274,12 @@
   function card(it) {
     var meta = [it.fileType, it.fileSize].filter(Boolean).join(' · ');
     var dl = el('a', {
-      class: 'ains-lib__btn ains-lib__btn--main', href: it.downloadUrl, rel: 'noopener',
-      'aria-label': it.title + ' 다운로드' + (meta ? ' (' + meta + ')' : ''), text: '다운로드'
+      class: 'ains-lib__btn ains-lib__btn--main', href: it.downloadUrl, rel: 'noopener noreferrer',
+      target: it.external ? '_blank' : null,
+      'aria-label': it.title + (it.external ? ' 공식 매뉴얼 열기 (새 창)' : ' 다운로드') + (meta ? ' (' + meta + ')' : ''),
+      text: it.external ? '한글 매뉴얼 보기' : '다운로드'
     });
-    dl.addEventListener('click', function () { pingDownload(it.id); it.downloads += 1; writeCache(state.items.map(strip)); });
+    dl.addEventListener('click', function () { if (!it.external) pingDownload(it.id); it.downloads += 1; });
     var actions = el('div', { class: 'ains-lib__actions' }, [dl]);
     if (it.previewUrl) {
       actions.appendChild(el('a', {
@@ -296,7 +300,7 @@
   function strip(it) {   // 캐시에 넣을 때 화면용 필드 제거
     return { id: it.id, title: it.title, category: it.category, brand: it.brand, productLine: it.productLine,
       tags: it.tags, description: it.description, date: it.date, fileType: it.fileType, fileSize: it.fileSize,
-      thumbnail: it.thumbnail, previewUrl: it.previewUrl, downloadUrl: it.downloadUrl, downloads: it.downloads };
+      thumbnail: it.thumbnail, previewUrl: it.previewUrl, downloadUrl: it.downloadUrl, downloads: it.downloads, external: it.external };
   }
 
   /* ---------- 상태 화면 ---------- */
@@ -384,14 +388,22 @@
     update();
     if (firstRender) { firstRender = false; focusTarget(); }
   }
+  function fetchManuals() {
+    return fetchJson(MANUALS_JSON + '?_=' + Date.now()).then(function (d) {
+      return d && Array.isArray(d.items) ? d.items : [];
+    }).catch(function () { return []; });
+  }
   function load() {
     var cached = readCache();
     if (cached) apply(cached); else { toolbarVisible(false); showSkeleton(); }
-    fetchList().then(function (items) {
-      writeCache(items);
-      apply(items);
-    }).catch(function () {
-      if (!state.loaded) showError();   // 캐시로 이미 보여 주는 중이면 조용히 유지
+    Promise.all([
+      fetchList().then(function (items) { writeCache(items); return items; }).catch(function () { return null; }),
+      fetchManuals()
+    ]).then(function (r) {
+      var items = r[0], manuals = r[1];
+      if (items) apply(items.concat(manuals));
+      else if (manuals.length) apply(manuals);   /* 자료 API가 막혀도 한글 매뉴얼은 보여 준다 */
+      else if (!state.loaded) showError();
     });
   }
 

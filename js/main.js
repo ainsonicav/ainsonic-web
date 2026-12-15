@@ -5,6 +5,7 @@
   var NOTICE_JSON = '/notices.json';
   var BANNER_JSON = '/banners.json';
   var CLIENTS_JSON = '/data/clients.json';
+  var PARTNERS_JSON = '/data/partners.json';
   var NEWS_RSS = 'https://news.ainsonic.com/rss.xml';
   var NEWS_JSON = 'https://news.ainsonic.com/news.json';
   var NEWS_HOME = 'https://news.ainsonic.com/';
@@ -415,15 +416,43 @@
   (function () {
     var box = $('#clientGroups'); if (!box) return;
     fetchJSON(CLIENTS_JSON).then(function (data) {
-      var groups = (Array.isArray(data) ? data : []).filter(function (g) { return g && g.group && Array.isArray(g.names) && g.names.length; });
+      var groups = (Array.isArray(data) ? data : []).filter(function (g) {
+        return g && g.group && ((Array.isArray(g.items) && g.items.length) || (Array.isArray(g.names) && g.names.length));
+      });
       clear(box);
       if (!groups.length) { box.appendChild(emptyBox('고객사 정보를 준비 중입니다.')); return; }
       groups.forEach(function (g) {
         var ul = el('ul');
-        g.names.forEach(function (n) { ul.appendChild(el('li', { text: String(n) })); });
-        box.appendChild(el('div', { class: 'client-group' }, el('h3', { text: String(g.group) }), ul));
+        var items = Array.isArray(g.items) ? g.items : g.names.map(function (n) { return { name: n }; });
+        items.forEach(function (it) {
+          var li = el('li', null, el('b', { text: String(it.name || '') }));
+          if (it.work) li.appendChild(el('span', { class: 'client-work', text: String(it.work) }));
+          if (it.year) li.appendChild(el('span', { class: 'client-year', text: String(it.year) }));
+          ul.appendChild(li);
+        });
+        box.appendChild(el('div', { class: 'client-group' },
+          el('h3', { text: String(g.group) + ' ' + items.length + '곳' }), ul));
       });
     }).catch(function () { clear(box); box.appendChild(emptyBox('고객사를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.')); });
+  })();
+  /* ---------- 협력사 ---------- */
+  (function () {
+    var box = $('#partnerGrid'); if (!box) return;
+    fetchJSON(PARTNERS_JSON).then(function (data) {
+      var list = (Array.isArray(data) ? data : []).filter(function (x) { return x && x.name; });
+      clear(box);
+      if (!list.length) { box.appendChild(emptyBox('협력사 정보를 준비 중입니다.')); return; }
+      list.forEach(function (x) {
+        var card = el('article', { class: 'partner-card' },
+          el('p', { class: 'partner-role', text: String(x.role || '협력사') }),
+          el('h3', { text: String(x.name) }),
+          el('p', { class: 'partner-field', text: String(x.field || '') }),
+          el('p', { class: 'partner-brands', text: String(x.brands || '') }));
+        var url = safeUrl(x.url, '');
+        if (url) card.appendChild(el('a', { class: 'partner-link', href: url, target: '_blank', rel: 'noopener noreferrer', text: '공식 홈페이지 →' }));
+        box.appendChild(card);
+      });
+    }).catch(function () { clear(box); box.appendChild(emptyBox('협력사를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.')); });
   })();
   /* ---------- 문의 폼 ---------- */
   (function () {
