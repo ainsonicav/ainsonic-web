@@ -9,6 +9,8 @@
 .post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .post-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .15s,border-color .15s}
 .post-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.post-thumb{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--line)}
+.article figure img{width:100%;height:auto}
 .post-card .cat{font:600 12px var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
 .post-card h2{font-size:20px;font-weight:700}
 .post-card p{color:var(--ink-2);font-size:14.5px;flex:1}
