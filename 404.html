@@ -2,19 +2,79 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>페이지를 찾을 수 없습니다 | 아인소닉</title>
+<meta name="theme-color" content="#141A22">
 <script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=20261216d">
 <script src="js/analytics.js" defer></script>
 </head>
 <body>
-<main class="wrap" style="min-height:100vh;display:grid;place-content:center;gap:18px;text-align:center">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="아인소닉 AINSONIC 홈">
+      <img src="/assets/mark.svg" alt="아인소닉 로고 마크" class="brand-mark" width="36" height="36">
+      <span class="brand-text">
+        <b class="brand-name">AINSONIC</b>
+        <small class="brand-sub">AV · CCTV · NETWORK</small>
+      </span>
+    </a>
+    <nav aria-label="주 메뉴">
+      <div class="menu" id="menu">
+        <a href="/index.html#meeting-590" class="menu-point teal">스마트 회의실 590</a>
+        <a href="/index.html#church-safeguard" class="menu-point amber">교회 세이프가드</a>
+        <a href="/index.html#services">사업영역</a>
+        <a href="/index.html#trust-spec">기술력·실적</a>
+        <a href="/index.html#board">공지·뉴스</a>
+        <a href="/blog/">블로그</a>
+        <a href="/index.html#contact">견적·문의</a>
+        <div class="menu-more" aria-label="기타 메뉴">
+          <a href="/enterprise.html">기업 AV 솔루션</a>
+          <a href="/pa-cctv.html">전관방송·CCTV</a>
+          <a href="/index.html#clients">고객사</a>
+          <a href="/index.html#brands">브랜드</a>
+          <a href="/music-license.html">음악 라이선스</a>
+          <a href="/library.html">자료실</a>
+          <a href="/index.html#faq">FAQ</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-r">
+      <a class="tel" href="tel:01035996733">010-3599-6733</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="화면 모드 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-main nav-cta" href="/index.html#contact">견적·현장실사</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap" style="min-height:60vh;padding:72px 20px;display:grid;place-content:center;gap:18px;text-align:center">
   <p class="eyebrow">404</p>
   <h1 style="font-size:clamp(28px,5vw,44px)">찾으시는 페이지가 없습니다</h1>
   <p style="color:var(--ink-2)">주소가 바뀌었거나 삭제된 페이지입니다.</p>
   <p><a class="btn btn-main" href="/">홈으로 가기</a></p>
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/" aria-label="아인소닉 홈"><img src="/assets/logo.svg" alt="아인소닉 AINSONIC" class="logo" style="height:34px;width:auto;"></a>
+      <div class="tagline">SOUND · VISION · SECURITY · NETWORK</div>
+      <div class="fmeta">아인소닉 · <span class="keep">사업자등록번호 750-11-00912</span><br><span class="keep">경기도 안산시 상록구</span> <span class="keep">예술광장1로 115, 상가동 106호</span><br><span class="keep"><a href="tel:01035996733">010-3599-6733</a></span> · <a href="mailto:ainsonicav@gmail.com">ainsonicav@gmail.com</a></div>
+    </div>
+    <div class="fmeta r">삼아사운드 공식 대리점 · 협력사 디엠시정보<br><a href="/blog/">아인소닉 블로그</a> · <a href="https://blog.naver.com/einsaircon" target="_blank" rel="noopener">네이버 블로그</a> · <a href="/privacy.html">개인정보처리방침</a><br>www.ainsonic.com<br>© 2026 Ainsonic</div>
+  </div>
+</footer>
+
+<script src="/js/main.js" defer></script>
 </body>
 </html>

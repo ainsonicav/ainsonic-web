@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="AINSONIC Favicon">
   <defs>
     <linearGradient id="favTeal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00E5FF"/>
-      <stop offset="60%" stop-color="#3CC8C7"/>
-      <stop offset="100%" stop-color="#0E9A9A"/>
+      <stop offset="0%" stop-color="#F5B544"/>
+      <stop offset="60%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
     </linearGradient>
   </defs>
-  <rect width="240" height="240" rx="48" fill="#060E18"/>
-  <circle cx="120" cy="120" r="88" fill="none" stroke="#1D3453" stroke-width="8"/>
+  <rect width="240" height="240" rx="48" fill="#141A22"/>
+  <circle cx="120" cy="120" r="88" fill="none" stroke="#2B3545" stroke-width="8"/>
   <circle cx="120" cy="120" r="70" fill="none" stroke="url(#favTeal)" stroke-width="6" opacity="0.8"/>
   <path d="M 54 120 C 74 65, 94 65, 120 120 C 146 175, 166 175, 186 120" 
         fill="none" 

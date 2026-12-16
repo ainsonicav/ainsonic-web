@@ -9,6 +9,7 @@
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#141A22">
 <title>Arturia MiniFuse 2 vs MiniFuse 1 차이 완벽 비교: 루프백·5핀 MIDI 선택 가이드 및 FAQ | 아인소닉</title>
 <meta name="description" content="Arturia MiniFuse 2와 MiniFuse 1의 동시 입력 채널, 루프백, 5핀 MIDI 입출력 차이를 한눈에 비교합니다. 교회 방송·강의·홈레코딩 설치 사례와 가격·구매 체크포인트, FAQ까지 정리했습니다.">
 <link rel="canonical" href="https://www.ainsonic.com/blog/minifuse2-vs-minifuse1-guide.html">
@@ -93,16 +94,18 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="../css/site.css?v=20261216d">
+<link rel="stylesheet" href="../css/blog.css?v=20261216d">
 <style>
   :root {
-    --bg: #f6f8fb;
+    --bg: #F4F5F7;
     --surface: #ffffff;
-    --surface-sub: #eef3f8;
-    --ink: #0f2138;
-    --ink-muted: #4b607a;
-    --line: #d6e0ec;
-    --accent: #0b8283;
-    --accent-dark: #086566;
+    --surface-sub: #E9ECF0;
+    --ink: #1B2430;
+    --ink-muted: #45505E;
+    --line: #D6DBE2;
+    --accent: #8A5A00;
+    --accent-dark: #6E4700;
     --warn-bg: #fff8eb;
     --warn-line: #f0c975;
   }
@@ -112,11 +115,12 @@
     font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     color: var(--ink);
     background: var(--bg);
-    line-height: 1.72;
+    font-size: 17.5px;
+    line-height: 1.75;
   }
   a { color: var(--accent-dark); }
   .site-header {
-    background: #0a192f;
+    background: #141A22;
     color: #fff;
     padding: 14px 20px;
   }
@@ -138,10 +142,10 @@
   .site-header__nav {
     display: flex;
     gap: 16px;
-    font-size: 14px;
+    font-size: 15.5px;
   }
   .site-header__nav a {
-    color: #dbe7f5;
+    color: #C7CFD9;
     text-decoration: none;
   }
   main {
@@ -267,7 +271,7 @@
   }
   .cta-box {
     margin-top: 34px;
-    background: #0a192f;
+    background: #141A22;
     color: #fff;
     border-radius: 12px;
     padding: 24px;
@@ -279,7 +283,7 @@
     padding: 0;
   }
   .cta-box p {
-    color: #dbe7f5;
+    color: #C7CFD9;
     margin: 0 0 16px;
   }
   .cta-actions {
@@ -295,11 +299,11 @@
     text-decoration: none;
   }
   .btn-primary {
-    background: #11adac;
-    color: #062127;
+    background: #F59E0B;
+    color: #1B2430;
   }
   .btn-secondary {
-    border: 1px solid #86a3c7;
+    border: 1px solid #8A5A00;
     color: #fff;
   }
   .company-footer {
@@ -320,7 +324,7 @@
 <body>
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__brand" href="https://www.ainsonic.com/">AINSONIC 아인소닉</a>
+    <a class="site-header__brand" href="https://www.ainsonic.com/"><img src="../assets/mark.svg" alt="아인소닉 로고 마크" width="36" height="36" style="vertical-align:middle;margin-right:8px">AINSONIC 아인소닉</a>
     <nav class="site-header__nav" aria-label="주 메뉴">
       <a href="https://www.ainsonic.com/">홈</a>
       <a href="https://www.ainsonic.com/#services">사업영역</a>
