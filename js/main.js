@@ -5,6 +5,7 @@
   var NOTICE_JSON = '/notices.json';
   var BANNER_JSON = '/banners.json';
   var CLIENTS_JSON = '/data/clients.json';
+  var PARTNERS_JSON = '/data/partners.json';
   var NEWS_RSS = 'https://news.ainsonic.com/rss.xml';
   var NEWS_JSON = 'https://news.ainsonic.com/news.json';
   var NEWS_HOME = 'https://news.ainsonic.com/';
@@ -37,6 +38,15 @@
     return d;
   }
   function safeUrl(u, fallback) { return /^https?:\/\//i.test(u || '') ? u : fallback; }
+  function firstUrl(s) { var m = String(s || '').match(/https?:\/\/[^\s]+/); return m ? m[0] : ''; }
+  function textWithLinks(text) {
+    var frag = document.createDocumentFragment();
+    String(text || '').split(/(https?:\/\/[^\s]+)/).forEach(function (part) {
+      if (/^https?:\/\//.test(part)) frag.appendChild(el('a', { href: part, target: '_blank', rel: 'noopener nofollow', text: part }));
+      else if (part) frag.appendChild(document.createTextNode(part));
+    });
+    return frag;
+  }
   function ymd(d) { var p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()); }
   function fetchJSON(url) {
     return fetch(url + (url.indexOf('?') < 0 ? '?_=' : '&_=') + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -251,10 +261,12 @@
       items.forEach(function (n) {
         var title = el('span', { class: 't' });
         if (n.pinned) { title.appendChild(el('span', { class: 'pin', text: '공지' })); title.appendChild(document.createTextNode(' ')); }
-        title.appendChild(document.createTextNode(String(n.title || '')));
+        var noticeUrl = firstUrl(n.content);
+        if (noticeUrl) title.appendChild(el('a', { href: noticeUrl, target: '_blank', rel: 'noopener nofollow', text: String(n.title || '') }));
+        else title.appendChild(document.createTextNode(String(n.title || '')));
         var sum = el('summary', null, title, el('span', { class: 'd', text: String(n.date || '').replace(/-/g, '.') }));
         var d = el('details', null, sum);
-        if (n.content) d.appendChild(el('div', { class: 'body', text: String(n.content) }));
+        if (n.content) d.appendChild(el('div', { class: 'body' }, textWithLinks(n.content)));
         box.appendChild(d);
       });
       renderHero(items);
@@ -404,15 +416,43 @@
   (function () {
     var box = $('#clientGroups'); if (!box) return;
     fetchJSON(CLIENTS_JSON).then(function (data) {
-      var groups = (Array.isArray(data) ? data : []).filter(function (g) { return g && g.group && Array.isArray(g.names) && g.names.length; });
+      var groups = (Array.isArray(data) ? data : []).filter(function (g) {
+        return g && g.group && ((Array.isArray(g.items) && g.items.length) || (Array.isArray(g.names) && g.names.length));
+      });
       clear(box);
       if (!groups.length) { box.appendChild(emptyBox('고객사 정보를 준비 중입니다.')); return; }
       groups.forEach(function (g) {
         var ul = el('ul');
-        g.names.forEach(function (n) { ul.appendChild(el('li', { text: String(n) })); });
-        box.appendChild(el('div', { class: 'client-group' }, el('h3', { text: String(g.group) }), ul));
+        var items = Array.isArray(g.items) ? g.items : g.names.map(function (n) { return { name: n }; });
+        items.forEach(function (it) {
+          var li = el('li', null, el('b', { text: String(it.name || '') }));
+          if (it.work) li.appendChild(el('span', { class: 'client-work', text: String(it.work) }));
+          if (it.year) li.appendChild(el('span', { class: 'client-year', text: String(it.year) }));
+          ul.appendChild(li);
+        });
+        box.appendChild(el('div', { class: 'client-group' },
+          el('h3', { text: String(g.group) + ' ' + items.length + '곳' }), ul));
       });
     }).catch(function () { clear(box); box.appendChild(emptyBox('고객사를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.')); });
+  })();
+  /* ---------- 협력사 ---------- */
+  (function () {
+    var box = $('#partnerGrid'); if (!box) return;
+    fetchJSON(PARTNERS_JSON).then(function (data) {
+      var list = (Array.isArray(data) ? data : []).filter(function (x) { return x && x.name; });
+      clear(box);
+      if (!list.length) { box.appendChild(emptyBox('협력사 정보를 준비 중입니다.')); return; }
+      list.forEach(function (x) {
+        var card = el('article', { class: 'partner-card' },
+          el('p', { class: 'partner-role', text: String(x.role || '협력사') }),
+          el('h3', { text: String(x.name) }),
+          el('p', { class: 'partner-field', text: String(x.field || '') }),
+          el('p', { class: 'partner-brands', text: String(x.brands || '') }));
+        var url = safeUrl(x.url, '');
+        if (url) card.appendChild(el('a', { class: 'partner-link', href: url, target: '_blank', rel: 'noopener noreferrer', text: '공식 홈페이지 →' }));
+        box.appendChild(card);
+      });
+    }).catch(function () { clear(box); box.appendChild(emptyBox('협력사를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.')); });
   })();
   /* ---------- 문의 폼 ---------- */
   (function () {
@@ -474,7 +514,8 @@
       msg.appendChild(el('a', { href: mail, text: 'ainsonicav@gmail.com' }));
       msg.appendChild(document.createTextNode('으로 메일 주세요.'));
     }
-    function done(phone) {
+    function done(phone, silent) {
+      if (!silent && window.ainTrack) window.ainTrack('generate_lead', { method: 'form' });
       clear(form);
       form.appendChild(el('div', { class: 'done', role: 'status' }, el('b', { text: '문의가 접수되었습니다.' }), '확인 후 ' + phone + '로 직접 연락드리겠습니다. 급한 일은 010-3599-6733으로 전화 주세요.'));
     }
@@ -490,7 +531,7 @@
       };
       var firstBad = validate({ org: data.org, phone: data.phone, space: data.space, types: types });
       if (firstBad) { firstBad.focus(); return; }
-      if (data.website) { done(data.phone); return; } // 스팸 봇: 보낸 척만 한다
+      if (data.website) { done(data.phone, 1); return; } // 스팸 봇: 보낸 척만 한다
       if (!endpoint) { msg.textContent = '지금은 온라인 접수를 준비 중입니다. 010-3599-6733으로 전화 주시거나 ainsonicav@gmail.com으로 메일 주세요.'; return; }
       sending = true; btn.disabled = true; btn.textContent = '보내는 중…';
       var ctl = ('AbortController' in window) ? new AbortController() : null;

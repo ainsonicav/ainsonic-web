@@ -27,6 +27,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"아인소닉 (Ainsonic)","url":"https://www.ainsonic.com/","logo":"https://www.ainsonic.com/assets/logo.png","image":"https://www.ainsonic.com/assets/logo-og.jpg","telephone":"+82-10-3599-6733","email":"ainsonicav@gmail.com","description":"음향·영상·CCTV·네트워크·통합제어 장비 설계 시공 전문 기업","address":{"@type":"PostalAddress","streetAddress":"예술광장1로 115 상가동 106호","addressLocality":"안산시 상록구","addressRegion":"경기도","addressCountry":"KR"},"areaServed":"경기도","knowsAbout":["음향 시스템 설치","영상 시스템 설치","CCTV 설치","네트워크 공사","통합제어"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"음향, 영상, CCTV를 한 업체에 맡기면 무엇이 좋은가요?","acceptedAnswer":{"@type":"Answer","text":"배선 경로와 랙, 네트워크를 한 번에 설계하니 공사가 겹치지 않고 비용이 줄어듭니다. 문제가 생겼을 때 연락할 곳도 한 곳이라 원인을 찾고 고치는 시간이 짧습니다."}},{"@type":"Question","name":"견적은 어떻게 받나요?","acceptedAnswer":{"@type":"Answer","text":"아래 문의 양식이나 전화로 연락 주시면 현장 실사 일정을 잡습니다. 실사 후 설계안과 품목별 견적서를 보내드립니다. 현장 사진을 문자(010-3599-6733)나 이메일(ainsonicav@gmail.com)로 미리 보내주시면 더 정확한 상담이 가능합니다."}},{"@type":"Question","name":"기존 장비를 살리고 일부만 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 실사 때 기존 스피커, 앰프, 카메라, 배선 상태를 점검하고, 계속 쓸 수 있는 장비는 살려서 필요한 부분만 교체하는 안을 함께 드립니다."}},{"@type":"Question","name":"CCTV 녹화 영상은 며칠 동안 보관되나요?","acceptedAnswer":{"@type":"Answer","text":"카메라 수와 화질, 저장장치 용량에 따라 달라집니다. 원하시는 보관 기간을 먼저 정하고, 그에 맞춰 카메라 해상도와 녹화기 용량을 설계합니다."}},{"@type":"Question","name":"공사 기간은 얼마나 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"공간 규모와 배선 작업량에 따라 다릅니다. 실사 후 견적서와 함께 예상 일정을 알려드리고, 예배나 영업 시간을 피해 일정을 조율합니다."}},{"@type":"Question","name":"설치 후 관리는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"설치 후 1년간 무상 A/S를 제공합니다(소모품 제외). 시공 완료 후 6개월, 1년, 2년째에 점검 시기를 안내해 드립니다."}}]}</script>
 <script src="js/theme.js"></script>
+<!-- [방문 통계] Google Analytics 4 · 아인소닉 홈페이지 (2026-12-03). 본문 js/analytics.js 참조 -->
+<script src="js/analytics.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700&display=swap">
@@ -51,10 +53,14 @@
         <a href="#services">사업영역</a>
         <a href="#trust-spec">기술력·실적</a>
         <a href="#board">공지·뉴스</a>
+        <a href="blog/">블로그</a>
         <a href="#contact">견적·문의</a>
         <div class="menu-more" aria-label="기타 메뉴">
+          <a href="enterprise.html">기업 AV 솔루션</a>
+          <a href="pa-cctv.html">전관방송·CCTV</a>
           <a href="#clients">고객사</a>
           <a href="#brands">브랜드</a>
+          <a href="music-license.html">음악 라이선스</a>
           <a href="library.html">자료실</a>
           <a href="#faq">FAQ</a>
         </div>
@@ -223,8 +229,9 @@
             <div class="desc"><b>담당자 조작 교육 및 시공 완료</b><span>원터치 연결 시연 후 검수 완료 및 즉시 업무 개시</span></div>
           </li>
         </ul>
-        <div style="margin-top:24px;">
+        <div style="margin-top:24px;display:grid;gap:10px;">
           <a class="btn btn-teal" href="#contact" style="width:100%;">우리 회사 회의실 1일 시공 가능 여부 문의 →</a>
+          <a class="btn btn-onhero" href="enterprise.html" style="width:100%;font-size:13.5px;">기업용 Poly·Shure·삼성·프로젝터·통합제어 시뮬레이터 →</a>
         </div>
       </div>
     </div>
@@ -381,8 +388,8 @@
     <div class="sec-h"><p class="eyebrow">Solutions</p><h2>공간별 솔루션</h2></div>
     <div class="spaces">
       <article class="space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 4v8M18 8h8"/><path d="M10 40V20l12-8 12 8v20"/><path d="M18 40v-9h8v9"/><path d="M4 40h36"/></svg><h3>교회 · 종교시설</h3><p>설교가 뒷자리까지 또렷하게 들리고, 찬양팀 모니터와 온라인 예배 송출까지 한 시스템으로 운영합니다.</p><div class="kit"><span>음향</span><span>영상 송출</span><span>무선마이크</span></div></article>
-      <article class="space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="32" height="20" rx="2"/><path d="M22 26v6"/><path d="M8 38h28"/></svg><h3>사무실 · 회의실</h3><p>버튼 하나로 화면 공유와 화상회의가 시작되는 회의실을 만듭니다. 천장 마이크와 스피커로 책상도 깔끔하게 둡니다.</p><div class="kit"><span>영상</span><span>화상회의</span><span>통합제어</span></div></article>
-      <article class="space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h22l6 6-6 6H6z"/><circle cx="15" cy="20" r="3"/><path d="M14 26v12M8 38h12"/></svg><h3>상가 · 주택 CCTV</h3><p>출입구와 계산대, 주차장처럼 꼭 봐야 할 곳을 빠짐없이 담고, 휴대폰으로 언제든 확인할 수 있게 설정합니다.</p><div class="kit"><span>CCTV</span><span>원격 확인</span><span>네트워크</span></div></article>
+      <article class="space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="32" height="20" rx="2"/><path d="M22 26v6"/><path d="M8 38h28"/></svg><h3>사무실 · 회의실</h3><p>버튼 하나로 화면 공유와 화상회의가 시작되는 회의실을 만듭니다. 천장 마이크와 스피커로 책상도 깔끔하게 둡니다.</p><div class="kit"><span>Poly</span><span>Shure</span><span>삼성전자</span><span>Q-SYS·ATEN</span></div><p style="margin-top:14px;"><a href="enterprise.html" style="color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;">기업용 통합 AV 홍보·설계 애플렛 열기 →</a></p></article>
+      <article class="space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h22l6 6-6 6H6z"/><circle cx="15" cy="20" r="3"/><path d="M14 26v12M8 38h12"/></svg><h3>상가 · 기업 전관방송 &amp; CCTV</h3><p>출입구·계산대·주차장 사각지대 없는 AI CCTV와 구역별 전관·비상방송을 한 번에 설계하고 휴대폰으로 확인합니다.</p><div class="kit"><span>Audiogrid</span><span>InterM</span><span>한화비전</span><span>하이크비전</span></div><p style="margin-top:14px;"><a href="pa-cctv.html" style="color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;">전관방송·CCTV 설계 및 용량 계산기 열기 →</a></p></article>
       <article class="space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 18L22 8l18 10-18 10z"/><path d="M12 22v10c0 3 5 5 10 5s10-2 10-5V22"/></svg><h3>교육 · 공공시설</h3><p>강당과 강의실, 다목적실처럼 여러 사람이 번갈아 쓰는 공간을 누구나 쉽게 조작하도록 설계합니다.</p><div class="kit"><span>음향</span><span>프로젝터</span><span>통합제어</span></div></article>
     </div>
   </div>
@@ -390,7 +397,7 @@
 
 <section class="sec" id="clients">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">Clients</p><h2>함께한 고객사</h2><p>기업과 교회, 교육·공공기관까지 아인소닉과 거래한 곳입니다.</p></div>
+    <div class="sec-h"><p class="eyebrow">Clients</p><h2>함께한 고객사</h2><p>기업·기관 12곳과 교회 7곳, 아인소닉이 설계·시공·유지보수를 맡은 곳입니다. 공사 내용과 연도를 함께 적었습니다.</p></div>
     <div class="client-groups" id="clientGroups"><p class="empty">고객사를 불러오는 중입니다.</p></div>
   </div>
 </section>
@@ -425,6 +432,11 @@
       <li><img src="assets/brands/panasonic.png" alt="Panasonic" width="423" height="154" loading="lazy"></li>
     </ul>
     <p class="dealer"><span><b>삼아사운드</b> 공식 대리점</span><span>협력사 <b>디엠시정보</b></span></p>
+    <div class="partner-head">
+      <h3>함께 일하는 협력사</h3>
+      <p>음향·영상·LED·CCTV·디스플레이 분야별 공급 협력사를 통해 정품 장비와 사후 지원을 연결합니다. 장비별 한글 매뉴얼은 <a href="library.html?cat=%EB%A7%A4%EB%89%B4%EC%96%BC">자료실 한글 매뉴얼</a>에서 바로 보실 수 있습니다.</p>
+    </div>
+    <div class="partner-grid" id="partnerGrid"><p class="empty">협력사를 불러오는 중입니다.</p></div>
   </div>
 </section>
 
@@ -453,6 +465,9 @@
       <details><summary>CCTV 녹화 영상은 며칠 동안 보관되나요?</summary><p>카메라 수와 화질, 저장장치 용량에 따라 달라집니다. 원하시는 보관 기간을 먼저 정하고, 그에 맞춰 카메라 해상도와 녹화기 용량을 설계합니다.</p></details>
       <details><summary>공사 기간은 얼마나 걸리나요?</summary><p>공간 규모와 배선 작업량에 따라 다릅니다. 실사 후 견적서와 함께 예상 일정을 알려드리고, 예배나 영업 시간을 피해 일정을 조율합니다.</p></details>
       <details><summary>설치 후 관리는 어떻게 되나요?</summary><p>설치 후 1년간 무상 A/S를 제공합니다(소모품 제외). 시공 완료 후 6개월, 1년, 2년째에 점검 시기를 안내해 드립니다.</p></details>
+      <details><summary>장비 한글 매뉴얼은 어디서 보나요?</summary><p>자료실에 Shure, Q-SYS, Blackmagic Design, ATEN, Bolin, Yamaha 등 취급 브랜드의 공식 공개 한글 매뉴얼을 모아 두었습니다. <a href="library.html?cat=%EB%A7%A4%EB%89%B4%EC%96%BC">자료실에서 매뉴얼 보기</a>에서 브랜드와 모델명으로 검색하실 수 있습니다. 찾는 모델이 없으면 전화로 알려 주세요. 공급사에 공식 한글판이 있는지 확인해 드립니다.</p></details>
+      <details><summary>교회 LED 전광판과 음향을 같이 맡길 수 있나요?</summary><p>가능합니다. LED 전광판 협력사와 함께 화면 크기와 해상도, 음향 스피커 위치를 한 도면에서 맞춰 설계합니다. 기존 프로젝터·스크린을 살리는 안과 LED로 교체하는 안을 비용과 함께 비교해 드립니다.</p></details>
+      <details><summary>회의실 화상회의와 CCTV도 한 번에 되나요?</summary><p>됩니다. 회의실 카메라·마이크·스피커, 영상 분배, CCTV와 네트워크 배선을 한 번에 설계하면 공사가 겹치지 않고, 문제가 생겼을 때 연락할 곳도 한 곳입니다. 기업·기관 고객사 사례는 위 고객사 목록에서 보실 수 있습니다.</p></details>
     </div>
     <aside class="faq-cta" aria-label="상담 안내">
       <p class="eyebrow">Need help?</p>
@@ -527,6 +542,7 @@
       <p class="err-t" id="e-agree" hidden></p>
       <button class="btn btn-main" type="submit" id="send">문의 보내기</button>
       <p class="msg" id="msg" role="alert" aria-live="assertive"></p>
+      <p class="photo-tip">이 사이트는 방문 통계를 위해 Google Analytics를 사용합니다. 쿠키로 익명 방문 정보(방문 페이지, 유입 경로, 기기 종류)만 수집하며, 문의 양식에 입력한 개인정보는 통계로 전송되지 않습니다.</p>
     </form>
   </div>
 </section>
@@ -539,7 +555,7 @@
       <div class="tagline">SOUND · VISION · SECURITY · NETWORK</div>
       <div class="fmeta">아인소닉 · <span class="keep">사업자등록번호 750-11-00912</span><br><span class="keep">경기도 안산시 상록구</span> <span class="keep">예술광장1로 115, 상가동 106호</span><br><span class="keep"><a href="tel:01035996733">010-3599-6733</a></span> · <a href="mailto:ainsonicav@gmail.com">ainsonicav@gmail.com</a></div>
     </div>
-    <div class="fmeta r">삼아사운드 공식 대리점 · 협력사 디엠시정보<br>www.ainsonic.com · <a href="privacy.html">개인정보처리방침</a><br>© 2026 Ainsonic</div>
+    <div class="fmeta r">삼아사운드 공식 대리점 · 협력사 디엠시정보<br><a href="blog/">아인소닉 블로그</a> · <a href="https://blog.naver.com/einsaircon" target="_blank" rel="noopener">네이버 블로그</a> · <a href="privacy.html">개인정보처리방침</a><br>www.ainsonic.com<br>© 2026 Ainsonic</div>
   </div>
 </footer>
 
