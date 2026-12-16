@@ -256,7 +256,17 @@
   /* ---------- 카드 ---------- */
   function thumbBlock(it) {
     var box = el('div', { class: 'ains-lib__thumb' });
-    var ph = function () { return el('div', { class: 'ains-lib__ph', 'aria-hidden': 'true', text: (it.fileType || 'FILE').slice(0, 5) }); };
+    var ph = function () {
+      var t = str(it.fileType).toUpperCase();
+      var paths = t === 'PDF'
+        ? '<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 17c1.5-3 3-4.5 6-5-1 2.5-2.5 4-6 5z"/>'
+        : (t === 'WEB' || t === '웹' || it.external)
+          ? '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>'
+          : '<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/>';
+      var box2 = el('div', { class: 'ains-lib__ph', 'aria-hidden': 'true' });
+      box2.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + paths + '</svg>';
+      return box2;
+    };
     if (it.thumbnail) {
       var img = el('img', {
         src: it.thumbnail, alt: it.title + ' 표지 미리보기', loading: 'lazy', decoding: 'async',
