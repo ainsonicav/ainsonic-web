@@ -3,23 +3,23 @@
    - 모든 규칙은 .ains-lib 아래로 격리되어 기존 사이트 스타일에 영향을 주지 않습니다.
    - 색상·서체는 --ains-* 변수만 바꾸면 됩니다 (news 라이트 테마용 조정 포인트는 맨 위).
    - 본문 서체는 각 사이트의 기본 서체를 그대로 이어받고(font-family: inherit),
-     제목에만 Noto Serif KR을 씁니다.
+     제목도 사이트 기본 서체를 씁니다.
    ========================================================================== */
 
 .ains-lib {
   /* ---- 조정 가능한 변수 ---- */
-  --ains-bg: #F6F1E7;          /* 아이보리 배경 */
-  --ains-surface: #FFFDF8;     /* 카드 면 */
-  --ains-sunk: #EFE8DA;        /* 썸네일 자리·스켈레톤 */
-  --ains-ink: #2A2926;         /* 차콜 텍스트 */
-  --ains-ink-2: #5C584F;       /* 보조 텍스트 */
-  --ains-line: #E2D9C6;        /* 구분선 */
-  --ains-gold: #B8975A;        /* 샴페인 골드 (선·포인트 전용) */
-  --ains-gold-ink: #7B6034;    /* 골드 계열 글자색 (대비 4.5:1 이상) */
-  --ains-btn-bg: #2A2926;
-  --ains-btn-ink: #FAF6EC;
-  --ains-err: #9A3B2E;
-  --ains-serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", Georgia, serif;
+  --ains-bg: #F5F7FA;          /* 사이트 배경 */
+  --ains-surface: #FFFFFF;     /* 카드 면 */
+  --ains-sunk: #EAEFF4;        /* 썸네일 자리·스켈레톤 */
+  --ains-ink: #0E2442;         /* 차콜 텍스트 */
+  --ains-ink-2: #435877;       /* 보조 텍스트 */
+  --ains-line: #D8E0E9;        /* 구분선 */
+  --ains-gold: #11ADAC;        /* 청록 포인트 (선·포인트 전용) */
+  --ains-gold-ink: #0B7F80;    /* 청록 계열 글자색 (대비 4.5:1 이상) */
+  --ains-btn-bg: #102A4D;
+  --ains-btn-ink: #FFFFFF;
+  --ains-err: #B3402F;
+  --ains-serif: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --ains-max: 1160px;
 
   background: var(--ains-bg);
@@ -35,31 +35,31 @@
 /* 다크 모드: www 사이트의 화면 모드 전환(data-theme)을 따릅니다. */
 :root[data-theme="dark"] .ains-lib,
 .ains-lib[data-ains-theme="dark"] {
-  --ains-bg: #1A1917;
-  --ains-surface: #232220;
-  --ains-sunk: #2C2A27;
-  --ains-ink: #F1ECE0;
-  --ains-ink-2: #BDB6A6;
-  --ains-line: #3A3731;
-  --ains-gold: #C9A96E;
-  --ains-gold-ink: #DCC38F;
-  --ains-btn-bg: #F1ECE0;
-  --ains-btn-ink: #1A1917;
-  --ains-err: #E8907F;
+  --ains-bg: #08121F;
+  --ains-surface: #0E1D31;
+  --ains-sunk: #0B1829;
+  --ains-ink: #E8EFF7;
+  --ains-ink-2: #A9BBD0;
+  --ains-line: #1D3453;
+  --ains-gold: #3CC8C7;
+  --ains-gold-ink: #3CC8C7;
+  --ains-btn-bg: #11ADAC;
+  --ains-btn-ink: #04202A;
+  --ains-err: #F08A78;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ains-lib.ains-lib--auto-dark {
-    --ains-bg: #1A1917;
-    --ains-surface: #232220;
-    --ains-sunk: #2C2A27;
-    --ains-ink: #F1ECE0;
-    --ains-ink-2: #BDB6A6;
-    --ains-line: #3A3731;
-    --ains-gold: #C9A96E;
-    --ains-gold-ink: #DCC38F;
-    --ains-btn-bg: #F1ECE0;
-    --ains-btn-ink: #1A1917;
-    --ains-err: #E8907F;
+    --ains-bg: #08121F;
+    --ains-surface: #0E1D31;
+    --ains-sunk: #0B1829;
+    --ains-ink: #E8EFF7;
+    --ains-ink-2: #A9BBD0;
+    --ains-line: #1D3453;
+    --ains-gold: #3CC8C7;
+    --ains-gold-ink: #3CC8C7;
+    --ains-btn-bg: #11ADAC;
+    --ains-btn-ink: #04202A;
+    --ains-err: #F08A78;
   }
 }
 
@@ -115,23 +115,23 @@
 .ains-lib__topbar nav a:hover { color: var(--ains-ink); text-decoration: underline; text-decoration-color: var(--ains-gold); text-underline-offset: 6px; }
 
 /* ---- 머리말 ---- */
-.ains-lib__head { padding: 72px 0 40px; }
+.ains-lib__head { padding: 56px 0 48px; background: #0A1A30; color: #FFFFFF; margin-bottom: 40px; }
 .ains-lib__eyebrow {
   display: flex; align-items: center; gap: 14px;
   margin: 0 0 18px;
   font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
-  color: var(--ains-gold-ink);
+  color: #3CC8C7; font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 .ains-lib__eyebrow::before {
-  content: ""; width: 32px; height: 1px; background: var(--ains-gold);
+  content: ""; width: 32px; height: 1px; background: #3CC8C7;
 }
 .ains-lib__title {
   margin: 0 0 16px;
   font-family: var(--ains-serif);
-  font-weight: 600; font-size: 40px; line-height: 1.28; letter-spacing: -.01em;
-  color: var(--ains-ink);
+  font-weight: 800; font-size: clamp(28px,4.4vw,44px); line-height: 1.28; letter-spacing: -.02em;
+  color: #FFFFFF;
 }
-.ains-lib__lede { margin: 0; max-width: 40em; color: var(--ains-ink-2); font-size: 16px; }
+.ains-lib__lede { margin: 0; max-width: 40em; color: #B9C8DB; font-size: 16.5px; }
 
 /* ---- 도구 막대: 검색 · 분류 · 브랜드 · 정렬 ---- */
 .ains-lib__bar { display: grid; gap: 20px; padding-bottom: 28px; }
@@ -150,8 +150,8 @@
 .ains-lib__chip {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 44px; padding: 0 18px;
-  border: 1px solid var(--ains-line); border-radius: 0;
-  background: transparent; color: var(--ains-ink-2);
+  border: 1px solid var(--ains-line); border-radius: 999px;
+  background: var(--ains-surface); color: var(--ains-ink-2);
   font: inherit; font-size: 14px; letter-spacing: .02em; cursor: pointer;
   transition: border-color .15s, color .15s, background-color .15s;
 }
@@ -178,7 +178,7 @@
   background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
 }
 .ains-lib__field select:hover { border-bottom-color: var(--ains-gold); }
-.ains-lib__field select option { color: #2A2926; background: #FFFDF8; }
+.ains-lib__field select option { color: #0E2442; background: #FFFFFF; }
 
 /* ---- 결과 줄 ---- */
 .ains-lib__meta-row {
@@ -204,11 +204,12 @@
 .ains-lib__card {
   display: flex; flex-direction: column; width: 100%;
   background: var(--ains-surface);
-  border: 1px solid var(--ains-line);
-  transition: border-color .2s;
+  border: 1px solid var(--ains-line); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(16,42,77,.06),0 8px 24px rgba(16,42,77,.06);
+  transition: border-color .2s, transform .15s;
 }
 .ains-lib__card:hover,
-.ains-lib__card:focus-within { border-color: var(--ains-gold); }
+.ains-lib__card:focus-within { border-color: var(--ains-gold-ink); transform: translateY(-2px); }
 .ains-lib__card.is-target { border-color: var(--ains-gold); box-shadow: 0 0 0 2px var(--ains-gold); }
 
 .ains-lib__thumb {
@@ -231,7 +232,7 @@
 }
 .ains-lib__name {
   margin: 0; min-height: calc(1.45em * 2);
-  font-family: var(--ains-serif); font-weight: 600; font-size: 18px; line-height: 1.45;
+  font-family: var(--ains-serif); font-weight: 700; font-size: 18px; line-height: 1.45;
   color: var(--ains-ink);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
@@ -248,7 +249,7 @@
 .ains-lib__btn {
   display: inline-flex; align-items: center; justify-content: center;
   flex: 1 1 0; min-height: 44px; padding: 0 14px;
-  border: 1px solid var(--ains-ink); border-radius: 0;
+  border: 1px solid var(--ains-line); border-radius: 8px;
   background: transparent; color: var(--ains-ink);
   font: inherit; font-size: 14px; font-weight: 600; letter-spacing: .02em; line-height: 1;
   text-decoration: none; white-space: nowrap; cursor: pointer;
