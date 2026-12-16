@@ -39,3 +39,14 @@ python -m http.server 8000
 - 배열 순서가 곧 노출 순서다(pinned → 최신순). 화면에는 앞 5건만 나온다.
 - 사이트관리센터 대시보드를 거치지 않고 이 파일을 직접 수정해 커밋한다(2026-11-22 지시).
 - 절차·검증: Aside 스킬 `ainsonic-blog-notice`.
+
+## 7. 시공사례 발행 (2026-12-16 추가)
+
+- 원본은 `content/cases/<날짜>-<이름>.md` 파일 1개입니다. 형식은 `content/cases/_template.md`를 복사해 채웁니다. 값은 사실만 적고, 확인되지 않은 모델명·과장 표현·고객 개인 연락처는 넣지 않습니다.
+- `cases/*.html`, `sitemap.xml`의 cases 구역, 사례 페이지의 헤더·푸터는 `scripts/build-cases.py`가 만듭니다. **생성된 HTML은 직접 수정하지 않고** 원본 md를 고친 뒤 다시 실행합니다.
+- 발행: md 저장 → `python3 scripts/build-cases.py` → 커밋/푸시. 한 줄이면 끝입니다.
+- 자동 발행(선택): `scripts/github-actions-build-cases.yml`을 `.github/workflows/build-cases.yml`로 옮겨 커밋하면, 이후에는 main에 md만 올려도 GitHub Actions가 같은 생성과 커밋을 자동으로 합니다. (Pickle의 GitHub 연결에는 워크플로 파일을 올릴 권한이 없어 이 위치에 둡니다)
+- 검수: `python3 scripts/build-cases.py --check`가 통과해야 합니다(생성물이 원본과 최신으로 맞는지 확인). PR에서는 이 검사가 자동 실행됩니다.
+- 사진은 `assets/cases/<slug>/`에 두고 md에서 `assets/cases/<slug>/01.jpg`처럼 씁니다. 사진이 없으면 페이지에 '사진 준비 중' 자리가 표시됩니다.
+- 공개를 미루려면 md에 `draft: true`. 목록·사이트맵에서 빠지고 `noindex`가 붙습니다.
+- `sitemap.xml`은 cases 구역(`<!-- cases:start -->` ~ `<!-- cases:end -->`)만 교체되므로 그 밖의 줄은 손대지 않습니다.

@@ -1,0 +1,69 @@
+name: build-cases
+
+# ─────────────────────────────────────────────────────────────
+# 켜는 방법: 이 파일을 .github/workflows/build-cases.yml 로 옮겨 커밋하면 됩니다.
+#   git mv scripts/github-actions-build-cases.yml .github/workflows/build-cases.yml
+#   git commit -m "chore(ci): 시공사례 자동 발행 켜기" && git push
+# (Pickle의 GitHub 연결에는 워크플로 파일을 새로 올릴 권한이 없어 이 위치에 두었습니다.)
+# ─────────────────────────────────────────────────────────────
+
+# 시공사례 파이프라인
+#  · main에 content/cases/*.md 가 올라오면 cases/*.html 과 sitemap.xml 을 다시 만들고,
+#    바뀐 것이 있으면 자동으로 커밋합니다. (사이트는 main 기준으로 배포됩니다)
+#  · PR에서는 생성 결과가 커밋본과 같은지(--check)만 검사합니다.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/cases/**'
+      - 'scripts/build-cases.py'
+      - 'css/cases.css'
+  pull_request:
+    paths:
+      - 'content/cases/**'
+      - 'scripts/build-cases.py'
+      - 'css/cases.css'
+      - 'cases/**'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cases-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 검수 (PR에서 생성 결과가 커밋본과 같은지)
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/build-cases.py --check
+
+      - name: 사례 페이지 생성
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/build-cases.py
+
+      - name: 생성 파일 커밋
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain -- cases sitemap.xml)" ]; then
+            echo "생성 결과에 변경이 없습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cases sitemap.xml
+          git commit -m "chore(cases): 시공사례 페이지·사이트맵 자동 생성"
+          git push
