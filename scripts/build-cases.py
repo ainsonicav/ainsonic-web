@@ -362,6 +362,13 @@ document.getElementById('menuBtn').addEventListener('click',function(){
 </script>"""
 
 
+def gen_banner(source: str) -> str:
+    return (
+        "<!-- 자동 생성 파일: scripts/build-cases.py — 직접 수정하지 마세요. "
+        f"원본: {source} -->\n"
+    )
+
+
 def jsonld(obj) -> str:
     payload = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
     return f'<script type="application/ld+json">{payload}</script>'
@@ -660,8 +667,9 @@ def render_detail(case: Case) -> str:
 
     body_html = render_body(case.body, resolve)
 
+    banner = gen_banner(f"content/cases/{case.path.name}")
     return f"""<!doctype html>
-<html lang="ko">
+{banner}<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -812,8 +820,9 @@ def render_list(cases: list) -> str:
     }
     ld = {"@context": "https://schema.org", "@graph": [collection, breadcrumb, local_business_node()]}
 
+    banner = gen_banner("content/cases/*.md")
     return f"""<!doctype html>
-<html lang="ko">
+{banner}<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
