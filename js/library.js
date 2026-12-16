@@ -172,7 +172,7 @@
     var sw = el('div', { class: 'ains-lib__search' });
     sw.appendChild(el('label', { class: 'ains-lib__vh', for: 'ains-lib-q', text: '자료 검색' }));
     ui.q = el('input', {
-      id: 'ains-lib-q', type: 'search', placeholder: '자료명, 브랜드, 제품군으로 검색',
+      id: 'ains-lib-q', type: 'search', placeholder: '모델명·브랜드·키워드로 검색 (예: MXA920, ATEM, 매트릭스)',
       autocomplete: 'off', enterkeyhint: 'search', maxlength: '80'
     });
     ui.q.value = state.q;
@@ -185,12 +185,16 @@
     ui.bar.appendChild(sw);
 
     ui.chips = el('div', { class: 'ains-lib__chips', role: 'group', 'aria-label': '분류 필터' });
-    ui.bar.appendChild(ui.chips);
+    ui.bar.appendChild(el('div', { class: 'ains-lib__chiprow' }, [
+      el('span', { class: 'ains-lib__chiplabel', text: '분류' }), ui.chips
+    ]));
+
+    ui.brandChips = el('div', { class: 'ains-lib__chips', role: 'group', 'aria-label': '브랜드 필터' });
+    ui.bar.appendChild(el('div', { class: 'ains-lib__chiprow' }, [
+      el('span', { class: 'ains-lib__chiplabel', text: '브랜드' }), ui.brandChips
+    ]));
 
     var sel = el('div', { class: 'ains-lib__selects' });
-    ui.brand = el('select', { id: 'ains-lib-brand' });
-    ui.brand.addEventListener('change', function () { state.brand = ui.brand.value; update(); });
-    sel.appendChild(el('div', { class: 'ains-lib__field' }, [el('label', { for: 'ains-lib-brand', text: '브랜드' }), ui.brand]));
     ui.sort = el('select', { id: 'ains-lib-sort' });
     SORTS.forEach(function (s) { ui.sort.appendChild(el('option', { value: s[0], text: s[1] })); });
     ui.sort.value = state.sort;
@@ -232,11 +236,21 @@
     });
   }
   function renderBrands() {
-    clear(ui.brand);
-    ui.brand.appendChild(el('option', { value: '', text: '전체 브랜드' }));
-    brands().forEach(function (b) { ui.brand.appendChild(el('option', { value: b[0], text: b[0] + ' (' + b[1] + ')' })); });
-    ui.brand.value = state.brand;
-    if (ui.brand.value !== state.brand) state.brand = '';   // 사라진 브랜드가 URL에 남은 경우
+    var list = brands();
+    if (state.brand && !list.some(function (b) { return b[0] === state.brand; })) state.brand = '';
+    var active = document.activeElement, keep = null;
+    if (active && active.parentNode === ui.brandChips) keep = active.getAttribute('data-brand');
+    clear(ui.brandChips);
+    var all = [['', '전체 브랜드', state.items.length]].concat(list.map(function (b) { return [b[0], b[0], b[1]]; }));
+    all.forEach(function (b) {
+      var btn = el('button', { type: 'button', class: 'ains-lib__chip', 'data-brand': b[0], 'aria-pressed': String(state.brand === b[0]) }, [
+        b[1], el('span', { class: 'ains-lib__n', text: String(b[2]), 'aria-hidden': 'true' })
+      ]);
+      btn.setAttribute('aria-label', b[1] + ' ' + b[2] + '건');
+      btn.addEventListener('click', function () { state.brand = b[0]; update(); });
+      ui.brandChips.appendChild(btn);
+      if (keep !== null && keep === b[0]) btn.focus();
+    });
   }
 
   /* ---------- 카드 ---------- */

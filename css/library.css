@@ -134,22 +134,33 @@
 .ains-lib__lede { margin: 0; max-width: 40em; color: #B9C8DB; font-size: 16.5px; }
 
 /* ---- 도구 막대: 검색 · 분류 · 브랜드 · 정렬 ---- */
-.ains-lib__bar { display: grid; gap: 20px; padding-bottom: 28px; }
+.ains-lib__bar { display: grid; gap: 14px; padding-bottom: 24px; }
 .ains-lib__search { position: relative; }
 .ains-lib__search input {
-  width: 100%; height: 52px; padding: 0 4px;
-  border: 0; border-bottom: 1px solid var(--ains-ink);
-  border-radius: 0; background: transparent; color: var(--ains-ink);
+  width: 100%; height: 54px; padding: 0 16px 0 46px;
+  border: 1.5px solid var(--ains-line);
+  border-radius: 10px; background: var(--ains-surface); color: var(--ains-ink);
+  box-shadow: 0 1px 2px rgba(16,42,77,.06);
   font: inherit; font-size: 16px;   /* 16px 미만이면 iOS가 확대함 */
   -webkit-appearance: none; appearance: none;
 }
 .ains-lib__search input::placeholder { color: var(--ains-ink-2); opacity: .85; }
-.ains-lib__search input:focus { border-bottom-color: var(--ains-gold-ink); }
+.ains-lib__search input:focus { border-color: var(--ains-gold-ink); outline: none; box-shadow: 0 0 0 3px rgba(17,173,172,.22); }
+.ains-lib__search::before {
+  content: ""; position: absolute; left: 16px; top: 50%; width: 19px; height: 19px;
+  transform: translateY(-50%); pointer-events: none; opacity: .75;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23435877' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.ains-lib__chiprow { display: flex; align-items: flex-start; gap: 12px; }
+.ains-lib__chiplabel {
+  flex: 0 0 auto; padding-top: 9px; font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; color: var(--ains-gold-ink);
+}
 
 .ains-lib__chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ains-lib__chip {
   display: inline-flex; align-items: center; gap: 8px;
-  min-height: 44px; padding: 0 18px;
+  min-height: 38px; padding: 0 14px;
   border: 1px solid var(--ains-line); border-radius: 999px;
   background: var(--ains-surface); color: var(--ains-ink-2);
   font: inherit; font-size: 14px; letter-spacing: .02em; cursor: pointer;
