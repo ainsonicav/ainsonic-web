@@ -9,6 +9,7 @@
 - [전관방송·CCTV](https://www.ainsonic.com/pa-cctv.html): Audiogrid·InterM 전관·비상방송과 한화비전·하이크비전 지능형 CCTV 통합 설계·시공, 녹화 저장용량 계산
 - [자료실](https://www.ainsonic.com/library.html): HK Audio, Martin Audio, Allen & Heath, Shure, Q-SYS, Genelec 등 취급 브랜드의 카탈로그·브로슈어·사양서·공식 한글 매뉴얼 다운로드
 - [음악 라이선스 안내](https://www.ainsonic.com/music-license.html): 교회 예배 영상, 매장 배경음악, 유튜브 업로드에 필요한 음악 저작권료·라이선스 요금 안내
+- [시공사례](https://www.ainsonic.com/cases/): 아인소닉이 설계·시공한 교회·회의실·교육시설 현장의 실제 설치 내용과 사용 장비
 
 ## 블로그
 
