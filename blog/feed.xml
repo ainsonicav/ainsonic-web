@@ -7,52 +7,12 @@
     <language>ko</language>
     <atom:link href="https://www.ainsonic.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>iZotope RX 12, Elements와 Standard 중 어디까지 필요한가 — 작업 방식별 선택 가이드</title>
-      <link>https://www.ainsonic.com/blog/izotope-rx12-edition-guide.html</link>
-      <guid isPermaLink="true">https://www.ainsonic.com/blog/izotope-rx12-edition-guide.html</guid>
-      <pubDate>Sat, 26 Dec 2026 08:00:00 +0900</pubDate>
+      <title>Shure SE846 Gen 2 인이어 모니터 가이드: 쿼드 BA·노즐 필터·노이즈 점검과 교회 무대 적용</title>
+      <link>https://www.ainsonic.com/blog/shure-se846-gen2-in-ear-guide.html</link>
+      <guid isPermaLink="true">https://www.ainsonic.com/blog/shure-se846-gen2-in-ear-guide.html</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 +0900</pubDate>
       <category>제품 가이드</category>
-      <description>iZotope RX 12 Elements·Standard·Advanced를 DAW 플러그인 작업, 스탠드얼론 에디터, 입소리·대사 분리, 멀티채널 기준으로 나눠 정리했습니다. 가격 기준일 2026-12-26.</description>
-    </item>
-    <item>
-      <title>Apogee Duet 3, 채널 수보다 DSP와 휴대성으로 고르는 2채널 인터페이스</title>
-      <link>https://www.ainsonic.com/blog/apogee-duet3-vs-entry-interface-guide.html</link>
-      <guid isPermaLink="true">https://www.ainsonic.com/blog/apogee-duet3-vs-entry-interface-guide.html</guid>
-      <pubDate>Fri, 25 Dec 2026 08:00:00 +0900</pubDate>
-      <category>제품 가이드</category>
-      <description>Apogee Duet 3를 동시 입력 2채널, 내장 ECS DSP, 브레이크아웃 케이블과 Dock 별도 구성 기준으로 입문형 인터페이스와 나눠 정리했습니다. 가격 기준일 2026-12-25.</description>
-    </item>
-    <item>
-      <title>Genelec 8020D vs 8010A, 책상 거리 50cm와 1m에서 갈리는 모니터 스피커 선택</title>
-      <link>https://www.ainsonic.com/blog/genelec-8020d-vs-8010a-desk-monitor-guide.html</link>
-      <guid isPermaLink="true">https://www.ainsonic.com/blog/genelec-8020d-vs-8010a-desk-monitor-guide.html</guid>
-      <pubDate>Thu, 24 Dec 2026 08:00:00 +0900</pubDate>
-      <category>제품 가이드</category>
-      <description>청취 거리와 저역 하한 기준으로 Genelec 8020D와 8010A 체급을 나누고 2026-12-24 기준 1대 가격과 쌍 총액을 정리했습니다.</description>
-    </item>
-    <item>
-      <title>Allen & Heath CQ-18T vs CQ-12T, 교회 디지털믹서 입력 수·Wi-Fi로 고르는 법</title>
-      <link>https://www.ainsonic.com/blog/allen-heath-cq18t-vs-cq12t-church-mixer-guide.html</link>
-      <guid isPermaLink="true">https://www.ainsonic.com/blog/allen-heath-cq18t-vs-cq12t-church-mixer-guide.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:00 +0900</pubDate>
-      <category>제품 가이드</category>
-      <description>입력 수·내장 Wi-Fi·FX·녹음 채널 기준으로 Allen &amp; Heath CQ-18T와 CQ-12T를 나누고 2026-12-23 기준 가격을 정리했습니다.</description>
-    </item>
-    <item>
-      <title>Genelec 8010A vs 8030C, 작은 방·책상 환경에서 모니터 스피커 체급 고르는 법</title>
-      <link>https://www.ainsonic.com/blog/genelec-8010a-vs-8030c-small-room-guide.html</link>
-      <guid isPermaLink="true">https://www.ainsonic.com/blog/genelec-8010a-vs-8030c-small-room-guide.html</guid>
-      <pubDate>Tue, 22 Dec 2026 08:00:00 +0900</pubDate>
-      <category>제품 가이드</category>
-      <description>방 크기·책상 깊이 기준으로 Genelec 8010A와 8030C 체급을 나누고 2026-12-22 기준 1개 가격과 쌍 총액을 정리했습니다.</description>
-    </item>
-    <item>
-      <title>Arturia MiniFuse 1 홈레코딩 가이드: 1채널 오디오 인터페이스가 맞는 사람과 아닌 사람</title>
-      <link>https://www.ainsonic.com/blog/arturia-minifuse1-home-recording-guide.html</link>
-      <guid isPermaLink="true">https://www.ainsonic.com/blog/arturia-minifuse1-home-recording-guide.html</guid>
-      <pubDate>Sun, 20 Dec 2026 08:00:00 +0900</pubDate>
-      <category>제품 가이드</category>
-      <description>1채널 입력·루프백·MIDI 기준으로 MiniFuse 1이 맞는 환경과 아닌 환경을 2026-12-20 기준 가격과 함께 정리했습니다.</description>
+      <description>쿼드 BA 3웨이 구조, 교체형 노즐 필터, 9Ω·114dB 고감도 노이즈 점검법과 교회·무대 적용 사례, 2026-12-27 기준 가격을 정리했습니다.</description>
     </item>
     <item>
       <title>Shure SE215 인이어 모니터 가이드: 찬양팀·무대 착용법, 이어팁·MMCX 케이블 교체와 가격</title>
