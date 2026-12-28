@@ -519,6 +519,113 @@
     });
   })();
 
+  /* ---------- 비대면 음향 컨설팅·B2B 교육 6항목 신청 폼 (2026-12-28 프리뷰) ---------- */
+  (function () {
+    var form = $('#remoteForm'); if (!form) return;
+    var endpoint = form.getAttribute('data-endpoint') || '';
+    var msg = $('#r-msg'), btn = $('#r-send'), sending = false;
+
+    function phoneFmt(v) {
+      var d = v.replace(/\D/g, '');
+      if (d.length === 11) return d.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+      if (d.length === 10) return d.replace(/(\d{2,3})(\d{3,4})(\d{4})/, '$1-$2-$3');
+      return v.trim();
+    }
+    function setErr(id, text, input) {
+      var p = $('#' + id); if (!p) return;
+      p.hidden = !text; p.textContent = text || '';
+      if (input) { if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+      var wrap = p.closest('.fld'); if (wrap) wrap.classList.toggle('bad', !!text);
+    }
+    function validate(d) {
+      var first = null, bad = function (n) { if (!first) first = n; };
+      setErr('e-r-service', d.service ? '' : '희망 서비스를 골라 주세요.', $('#r-service')); if (!d.service) bad($('#r-service'));
+      setErr('e-r-name', d.contact_name ? '' : '담당자 성함을 입력해 주세요.', $('#r-name')); if (!d.contact_name) bad($('#r-name'));
+      var digits = d.phone.replace(/\D/g, '');
+      var phoneOk = digits.length >= 9 && digits.length <= 11;
+      setErr('e-r-phone', phoneOk ? '' : '연락처를 확인해 주세요. 숫자 9~11자리입니다.', $('#r-phone')); if (!phoneOk) bad($('#r-phone'));
+      setErr('e-r-agree', $('#r-agree').checked ? '' : '개인정보 수집에 동의해 주세요.'); if (!$('#r-agree').checked) bad($('#r-agree'));
+      return first;
+    }
+    function onEdit(e) {
+      var t = e.target;
+      if (t.id === 'r-service' && t.value) setErr('e-r-service', '', t);
+      if (t.id === 'r-name') setErr('e-r-name', '', t);
+      if (t.id === 'r-phone') setErr('e-r-phone', '', t);
+      if (t.id === 'r-agree') setErr('e-r-agree', '');
+    }
+    form.addEventListener('input', onEdit);
+    form.addEventListener('change', onEdit);
+
+    // 신청 카드의 버튼(data-remote-service)을 누르면 희망 서비스를 미리 골라 둔다.
+    $$('a[data-remote-service]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var sel = $('#r-service'); if (sel) sel.value = a.getAttribute('data-remote-service');
+      });
+    });
+
+    // 서버 응답 판정 (기존 문의 폼과 같은 기준)
+    function receiptOk(res) {
+      var j = null;
+      try { j = JSON.parse(res.text); } catch (e) { j = null; }
+      if (j && typeof j === 'object') {
+        if ('ok' in j) return j.ok === true;
+        if ('result' in j) return /^(success|ok)$/i.test(String(j.result));
+        if ('status' in j) return /^(success|ok)$/i.test(String(j.status));
+        return res.ok;
+      }
+      if (!res.ok) return false;
+      return !/<title>\s*(Error|오류)|Script function not found|TypeError:|ReferenceError:/i.test(res.text || '');
+    }
+    function fail(d) {
+      clear(msg); msg.className = 'msg err';
+      var body = ['[비대면 컨설팅·B2B 교육 신청]', '희망 서비스: ' + d.service, '공간 유형 및 규모: ' + d.space_size,
+        '주요 고민 또는 목적: ' + d.concern, '보유 장비: ' + d.gear, '희망 일정: ' + d.schedule,
+        '담당자: ' + d.contact_name, '연락처: ' + d.phone].join('\n');
+      var mail = 'mailto:ainsonicav@gmail.com?subject=' + encodeURIComponent('[아인소닉 비대면 신청] ' + d.service + ' / ' + d.contact_name) + '&body=' + encodeURIComponent(body);
+      msg.appendChild(document.createTextNode('신청이 접수되지 않았습니다. 입력하신 내용은 그대로 있으니 잠시 후 다시 보내 주시거나, '));
+      msg.appendChild(el('a', { href: 'tel:01035996733', text: '010-3599-6733' }));
+      msg.appendChild(document.createTextNode('으로 전화 또는 '));
+      msg.appendChild(el('a', { href: mail, text: 'ainsonicav@gmail.com' }));
+      msg.appendChild(document.createTextNode('으로 메일 주세요.'));
+    }
+    function done(phone, silent) {
+      if (!silent && window.ainTrack) window.ainTrack('generate_lead', { method: 'form', form_type: 'remote' });
+      clear(form);
+      form.appendChild(el('div', { class: 'done', role: 'status' }, el('b', { text: '신청이 접수되었습니다.' }), '확인 후 ' + phone + '로 직접 연락드리겠습니다. 급한 일은 010-3599-6733으로 전화 주세요.'));
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      msg.className = 'msg err'; msg.textContent = '';
+      var data = {
+        form_type: ($('input[name=form_type]', form) || {}).value || 'remote',
+        service: $('#r-service').value, space_size: $('#r-space').value.trim(), concern: $('#r-concern').value.trim(),
+        gear: $('#r-gear').value.trim(), schedule: $('#r-schedule').value.trim(),
+        contact_name: $('#r-name').value.trim(), phone: phoneFmt($('#r-phone').value),
+        website: $('#r-website').value, submitted_at: new Date().toISOString()
+      };
+      var firstBad = validate({ service: data.service, contact_name: data.contact_name, phone: data.phone });
+      if (firstBad) { firstBad.focus(); return; }
+      if (data.website) { done(data.phone, 1); return; } // 스팸 봇: 보낸 척만 한다
+      if (!endpoint) { msg.textContent = '지금은 온라인 접수를 준비 중입니다. 010-3599-6733으로 전화 주시거나 ainsonicav@gmail.com으로 메일 주세요.'; return; }
+      data.message = ['[비대면 컨설팅·B2B 교육 신청]', '희망 서비스: ' + data.service, '공간 유형 및 규모: ' + data.space_size,
+        '주요 고민 또는 목적: ' + data.concern, '보유 장비: ' + data.gear, '희망 일정: ' + data.schedule,
+        '담당자: ' + data.contact_name, '연락처: ' + data.phone].join('\n');
+      sending = true; btn.disabled = true; btn.textContent = '보내는 중…';
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.text().then(function (txt) { return { ok: r.ok, text: txt }; }); })
+        .then(function (res) {
+          if (receiptOk(res)) done(data.phone);
+          else fail(data);
+        })
+        .catch(function () { fail(data); })
+        .then(function () { clearTimeout(t); sending = false; if (btn.isConnected) { btn.disabled = false; btn.textContent = '신청 보내기'; } });
+    });
+  })();
+
   /* 2대 킬러 섹션 빠른 문의 폼 스마트 연동 */
   (function () {
     $$('a[href="#contact"]').forEach(function (btn) {
