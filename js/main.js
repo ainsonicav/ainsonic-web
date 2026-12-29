@@ -454,6 +454,32 @@
       });
     }).catch(function () { clear(box); box.appendChild(emptyBox('협력사를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.')); });
   })();
+  /* ---------- 유입 출처(UTM) ---------- */
+  // 링크 꼬리표(?utm_source=...)를 sessionStorage에 남겨 폼 제출 때 함께 보낸다.
+  // 꼬리표가 없으면 들어온 경로(referrer) 종류만 보고 source를 정한다. 주소 전체는 저장하지 않는다.
+  function utmCapture() {
+    var KEY = 'ains_utm';
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+    var q = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) { q = {}; }
+    var out = saved && typeof saved === 'object' ? saved : {};
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q[k]) out[k] = String(q[k]).slice(0, 80); });
+    if (!out.utm_source) {
+      var host = '';
+      try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { host = ''; }
+      if (/blog\.naver\.com|naver\.me/.test(host)) out.utm_source = 'blog';
+      else if (/instagram\.com|facebook\.com|threads\.net|x\.com|twitter\.com/.test(host)) out.utm_source = 'sns4';
+      else if (/youtube\.com|youtu\.be/.test(host)) out.utm_source = 'shorts';
+      else if (/(^|\.)ainsonic\.com$/.test(host)) out.utm_source = host.indexOf('bid.') === 0 ? 'bid' : host.indexOf('news.') === 0 ? 'news' : 'direct';
+      else out.utm_source = 'direct';
+    }
+    if (!out.utm_medium) out.utm_medium = 'inquiry';
+    try { sessionStorage.setItem(KEY, JSON.stringify(out)); } catch (e) { /* 저장 불가 환경은 무시 */ }
+    return out;
+  }
+  var UTM = utmCapture();
+
   /* ---------- 문의 폼 ---------- */
   (function () {
     var form = $('#inq'); if (!form) return;
@@ -526,8 +552,8 @@
       var types = $$('input[name=types]:checked', form).map(function (i) { return i.value; });
       var data = {
         org: $('#org').value.trim(), contact_name: $('#cname').value.trim(), phone: phoneFmt($('#phone').value), email: $('#email').value.trim(),
-        space: $('#space').value, region: $('#region').value.trim(), types: types.join(','), message: $('#message').value.trim(),
-        website: $('#website').value, submitted_at: new Date().toISOString()
+        space: $('#space').value, region: $('#region').value.trim(), types: types.join(','), message: '[유입] ' + UTM.utm_source + '/' + UTM.utm_medium + (UTM.utm_campaign ? '/' + UTM.utm_campaign : '') + '\n' + $('#message').value.trim(),
+        website: $('#website').value, utm_source: UTM.utm_source, utm_medium: UTM.utm_medium, utm_campaign: UTM.utm_campaign || '', submitted_at: new Date().toISOString()
       };
       var firstBad = validate({ org: data.org, phone: data.phone, space: data.space, types: types });
       if (firstBad) { firstBad.focus(); return; }
@@ -632,13 +658,13 @@
         service: $('#r-service').value, space_size: $('#r-space').value.trim(), concern: $('#r-concern').value.trim(),
         gear: $('#r-gear').value.trim(), schedule: $('#r-schedule').value.trim(),
         contact_name: $('#r-name').value.trim(), phone: phoneFmt($('#r-phone').value),
-        website: $('#r-website').value, submitted_at: new Date().toISOString()
+        website: $('#r-website').value, utm_source: UTM.utm_source, utm_medium: UTM.utm_medium, utm_campaign: UTM.utm_campaign || '', submitted_at: new Date().toISOString()
       };
       var firstBad = validate({ service: data.service, contact_name: data.contact_name, phone: data.phone });
       if (firstBad) { firstBad.focus(); return; }
       if (data.website) { done(data.phone, 1); return; } // 스팸 봇: 보낸 척만 한다
       if (!endpoint) { msg.textContent = '지금은 온라인 접수를 준비 중입니다. 010-3599-6733으로 전화 주시거나 ainsonicav@gmail.com으로 메일 주세요.'; return; }
-      data.message = ['[비대면 컨설팅·B2B 교육 신청]', '희망 서비스: ' + data.service, '공간 유형 및 규모: ' + data.space_size,
+      data.message = ['[비대면 컨설팅·B2B 교육 신청]', '[유입] ' + UTM.utm_source + '/' + UTM.utm_medium + (UTM.utm_campaign ? '/' + UTM.utm_campaign : ''), '희망 서비스: ' + data.service, '공간 유형 및 규모: ' + data.space_size,
         '주요 고민 또는 목적: ' + data.concern, '보유 장비: ' + data.gear, '희망 일정: ' + data.schedule,
         '담당자: ' + data.contact_name, '연락처: ' + data.phone].join('\n');
       sending = true; btn.disabled = true; btn.textContent = '보내는 중…';

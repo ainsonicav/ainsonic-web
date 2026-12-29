@@ -30,6 +30,7 @@
     else if (href.indexOf('mailto:') === 0) window.ainTrack('contact_mail', { label: label });
     else if (href.indexOf('sms:') === 0) window.ainTrack('contact_sms', { label: label });
     else if (a.hasAttribute('data-kakao')) window.ainTrack('contact_kakao', { label: label });
+    else if (href.indexOf('#remote-inq') >= 0) { var uq = {}; try { new URL(href, location.href).searchParams.forEach(function (v, k) { uq[k] = v; }); } catch (e) { uq = {}; } window.ainTrack('remote_inq_click', { label: label, utm_source: uq.utm_source || '', utm_medium: uq.utm_medium || '', utm_campaign: uq.utm_campaign || '' }); }
   });
 
   // 문의 폼 제출 시도(접수 성공은 페이지 스크립트가 generate_lead로 따로 보낸다)
